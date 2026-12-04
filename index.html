@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOCFL B2 Master - Trọn Bộ 23 Trang (Lộ trình 150 từ/ngày)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        .zh-font { font-family: 'Noto Sans SC', sans-serif; }
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flashcard-inner { transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1); }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header & Controls -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white p-2.5 rounded-xl font-bold text-lg shadow-sm">
+                    TOCFL B2
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-800 text-base sm:text-lg leading-tight">Kho Từ Vựng 23 Trang (Không Trùng Lặp)</h1>
+                    <p class="text-xs text-slate-500">Giọng đọc Đài Loan (zh-TW) • Lộ trình 150 từ/ngày • Đối chiếu HSK</p>
+                </div>
+            </div>
+
+            <!-- Voice Speed & Stats -->
+            <div class="flex flex-wrap items-center gap-3 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-gauge-high text-indigo-600 text-sm"></i>
+                    <label for="speedControl" class="text-xs font-semibold text-slate-700">Tốc độ đọc:</label>
+                    <input type="range" id="speedControl" min="0.5" max="1.5" step="0.1" value="0.9" class="w-20 sm:w-24 accent-indigo-600 cursor-pointer">
+                    <span id="speedValue" class="text-xs font-bold text-indigo-600 w-8">0.9x</span>
+                </div>
+                <div class="h-4 w-px bg-slate-300 hidden sm:block"></div>
+                <div class="text-xs font-medium text-slate-600">
+                    Tổng từ chuẩn: <span id="totalWordsBadge" class="font-bold text-emerald-600 text-sm">0</span> từ
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs & Day Selector -->
+        <div class="bg-slate-50 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+                <!-- Day Filter (150 words/day) -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 w-full sm:w-auto" id="daySelectorContainer">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Mode Switcher -->
+                <div class="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-slate-200 shadow-xs w-full sm:w-auto justify-center">
+                    <button onclick="switchMode('list')" id="tab-list" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white">
+                        <i class="fa-solid fa-list"></i> Danh sách từ
+                    </button>
+                    <button onclick="switchMode('flashcard')" id="tab-flashcard" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+                        <i class="fa-solid fa-clone"></i> Flashcard
+                    </button>
+                    <button onclick="switchMode('quiz')" id="tab-quiz" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+                        <i class="fa-solid fa-pen-to-square"></i> Kiểm tra
+                    </button>
+                    <button onclick="switchMode('hsk')" id="tab-hsk" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-amber-700 bg-amber-50 hover:bg-amber-100">
+                        <i class="fa-solid fa-scale-balanced"></i> Khác biệt HSK
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- VIEW 1: VOCABULARY LIST -->
+        <section id="view-list" class="space-y-4">
+            <div class="flex flex-col sm:flex-row gap-3 justify-between items-center bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                <div class="relative w-full sm:w-96">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm chữ Hán, Pinyin, nghĩa Việt hoặc Hán Việt..." class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <select id="posFilter" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium text-slate-700 focus:outline-none">
+                        <option value="ALL">Tất cả từ loại</option>
+                        <option value="Động từ">Động từ (V)</option>
+                        <option value="Danh từ">Danh từ (N)</option>
+                        <option value="Tính từ">Tính từ (Adj)</option>
+                        <option value="Phó từ">Phó từ (Adv)</option>
+                        <option value="Liên từ / Giới từ">Liên từ / Giới từ</option>
+                        <option value="Thành ngữ / Cụm">Thành ngữ / Cụm</option>
+                    </select>
+                    <label class="flex items-center gap-1.5 text-xs font-medium text-slate-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl cursor-pointer">
+                        <input type="checkbox" id="hskDiffOnly" class="accent-amber-600 rounded">
+                        <span>Chỉ từ khác HSK / Đài Loan</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold text-slate-600 uppercase tracking-wider">
+                                <th class="py-3 px-4 w-14 text-center">STT</th>
+                                <th class="py-3 px-4 w-36">Từ vựng & Âm</th>
+                                <th class="py-3 px-4 w-32">Pinyin & Hán Việt</th>
+                                <th class="py-3 px-4 w-28">Từ loại</th>
+                                <th class="py-3 px-4">Nghĩa & Ghi chú HSK</th>
+                                <th class="py-3 px-4 w-80">Câu ví dụ (Nghe)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vocabTableBody" class="divide-y divide-slate-100 text-sm">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyState" class="hidden py-12 text-center text-slate-500 text-sm">
+                    Không tìm thấy từ vựng phù hợp với bộ lọc hiện tại.
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: FLASHCARD -->
+        <section id="view-flashcard" class="hidden max-w-2xl mx-auto space-y-6 py-4">
+            <div class="flex items-center justify-between bg-white px-4 py-3 rounded-2xl border border-slate-200 shadow-xs">
+                <span class="text-xs font-bold text-slate-600" id="fcDayLabel">Ngày 1 (150 từ)</span>
+                <span class="text-sm font-bold text-indigo-600" id="fcCounter">1 / 150</span>
+                <button onclick="shuffleFlashcards()" class="text-xs font-semibold text-slate-600 hover:text-indigo-600 flex items-center gap-1 bg-slate-100 px-3 py-1.5 rounded-lg">
+                    <i class="fa-solid fa-shuffle"></i> Trộn thẻ
+                </button>
+            </div>
+
+            <!-- Card Container -->
+            <div class="perspective-1000 w-full h-80 sm:h-96 cursor-pointer" onclick="flipCard()">
+                <div id="flashcardInner" class="flashcard-inner relative w-full h-full transform-style-3d shadow-lg rounded-3xl">
+                    <!-- Front -->
+                    <div class="backface-hidden absolute inset-0 bg-white border-2 border-indigo-100 rounded-3xl flex flex-col items-center justify-center p-6 text-center">
+                        <span id="fcPosBadge" class="absolute top-5 left-5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">Danh từ</span>
+                        <button onclick="event.stopPropagation(); speakCurrentFC()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition flex items-center justify-center shadow-xs" title="Nghe phát âm Đài Loan">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                        <div id="fcHanzi" class="zh-font text-5xl sm:text-6xl font-bold text-slate-800 mb-3">权势</div>
+                        <div id="fcPinyin" class="text-lg font-medium text-indigo-600">quánshì</div>
+                        <p class="text-xs text-slate-400 mt-6"><i class="fa-solid fa-rotate mr-1"></i> Nhấn vào thẻ để lật xem nghĩa & ví dụ</p>
+                    </div>
+
+                    <!-- Back -->
+                    <div class="backface-hidden rotate-y-180 absolute inset-0 bg-indigo-900 text-white rounded-3xl flex flex-col justify-between p-6 sm:p-8">
+                        <div>
+                            <div class="flex justify-between items-start border-b border-indigo-700/70 pb-3">
+                                <div>
+                                    <span id="fcBackHanzi" class="zh-font text-2xl font-bold">权势</span>
+                                    <span id="fcBackPinyin" class="text-indigo-300 text-sm ml-2">quánshì</span>
+                                </div>
+                                <span id="fcBackHV" class="text-xs font-bold uppercase tracking-wider bg-indigo-800 px-2.5 py-1 rounded-lg text-indigo-200">QUYỀN THẾ</span>
+                            </div>
+                            <div class="mt-4">
+                                <p class="text-xs text-indigo-300 uppercase font-semibold">Nghĩa tiếng Việt:</p>
+                                <p id="fcMeaning" class="text-xl font-bold text-white mt-0.5">quyền thế</p>
+                            </div>
+                            <div id="fcHskBox" class="mt-3 bg-amber-500/20 border border-amber-400/30 rounded-xl p-2.5 text-xs text-amber-200">
+                                <!-- HSK note if any -->
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-950/60 p-3.5 rounded-2xl border border-indigo-800">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs text-indigo-300 font-semibold">Ví dụ thực tế:</span>
+                                <button onclick="event.stopPropagation(); speakCurrentFCExample()" class="text-xs bg-indigo-600 hover:bg-indigo-500 px-2.5 py-1 rounded-lg flex items-center gap-1">
+                                    <i class="fa-solid fa-play"></i> Nghe câu
+                                </button>
+                            </div>
+                            <p id="fcExZh" class="zh-font text-base text-white font-medium">他利用权势谋取私利。</p>
+                            <p id="fcExVi" class="text-xs text-indigo-200 mt-1">Anh ta lợi dụng quyền thế để mưu cầu lợi ích riêng.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center justify-center gap-4">
+                <button onclick="prevCard()" class="px-6 py-3 rounded-2xl bg-white border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 shadow-xs transition flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i> Thẻ trước
+                </button>
+                <button onclick="nextCard()" class="px-6 py-3 rounded-2xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 shadow-sm transition flex items-center gap-2">
+                    Thẻ tiếp <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 3: QUIZ TEST -->
+        <section id="view-quiz" class="hidden max-w-2xl mx-auto space-y-6 py-4">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="font-bold text-slate-800 text-lg">Kiểm Tra Trắc Nghiệm</h2>
+                        <p class="text-xs text-slate-500" id="quizSubtitle">Đang kiểm tra bộ từ vựng Ngày 1</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold">Đúng: <span id="quizScore">0</span></span>
+                        <span class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Câu: <span id="quizProgress">1/20</span></span>
+                    </div>
+                </div>
+
+                <div id="quizBody" class="space-y-5">
+                    <div class="text-center py-4 bg-slate-50 rounded-2xl border border-slate-100 relative">
+                        <button onclick="speakQuizWord()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white border border-slate-200 text-indigo-600 hover:bg-indigo-600 hover:text-white transition flex items-center justify-center shadow-2xs">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                        <span id="quizTypeBadge" class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">Chọn nghĩa đúng</span>
+                        <div id="quizQuestion" class="zh-font text-4xl font-bold text-slate-800 mt-3">权势</div>
+                        <div id="quizHint" class="text-sm text-slate-500 mt-1">quánshì</div>
+                    </div>
+
+                    <div id="quizOptions" class="grid grid-cols-1 gap-3">
+                        <!-- Options injected here -->
+                    </div>
+
+                    <div id="quizFeedback" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
+
+                    <div class="flex justify-end">
+                        <button id="nextQuizBtn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+                            Câu tiếp theo <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Result Screen -->
+                <div id="quizResult" class="hidden text-center py-8 space-y-4">
+                    <div class="w-16 h-16 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center text-2xl mx-auto">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800">Hoàn thành bài kiểm tra!</h3>
+                    <p class="text-slate-600 text-sm">Bạn trả lời đúng <span id="finalScoreText" class="font-bold text-indigo-600 text-lg">0/20</span> câu.</p>
+                    <button onclick="startQuiz()" class="px-6 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition">
+                        Làm bài kiểm tra mới (20 câu ngẫu nhiên)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: HSK VS TOCFL COMPARISON -->
+        <section id="view-hsk" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs">
+                <h2 class="text-xl font-bold text-slate-800 mb-2">Phân Loại Cách Dùng Từ Khác Biệt So Với HSK (Đại Lục)</h2>
+                <p class="text-sm text-slate-600 mb-6">Danh sách B2 này là chuẩn Đài Loan (TOCFL). Dưới đây là các nhóm từ có cách dùng, từ vựng hoặc âm đọc khác hẳn HSK bạn cần nắm chắc để tránh dùng nhầm:</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Group 1 -->
+                    <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3">
+                        <div class="flex items-center gap-2 text-amber-800 font-bold text-base">
+                            <span class="w-7 h-7 rounded-lg bg-amber-200 flex items-center justify-center text-xs">1</span>
+                            Từ vựng đặc trưng Đài Loan (HSK dùng từ khác)
+                        </div>
+                        <ul class="text-sm text-slate-700 space-y-2">
+                            <li>• <b>软体 (ruǎntǐ)</b>: Phần mềm — HSK dùng <b>软件 (ruǎnjiàn)</b>.</li>
+                            <li>• <b>硬体 (yìngtǐ)</b>: Phần cứng — HSK dùng <b>硬件 (yìngjiàn)</b>.</li>
+                            <li>• <b>数位 (shùwèi)</b>: Kỹ thuật số — HSK dùng <b>数码 / 数字</b>.</li>
+                            <li>• <b>铁马 (tiěmǎ)</b>: Xe đạp (từ địa phương Đài) — HSK dùng <b>自行车</b>.</li>
+                            <li>• <b>水准 (shuǐzhǔn)</b>: Trình độ — HSK ưu tiên dùng <b>水平 (shuǐpíng)</b>.</li>
+                            <li>• <b>行销 (xíngxiāo)</b>: Marketing, tiếp thị — HSK dùng <b>营销 / 市场营销</b>.</li>
+                            <li>• <b>讯息 (xùnxí)</b>: Tin nhắn, thông tin — HSK dùng <b>信息 (xìnxī)</b>.</li>
+                            <li>• <b>志工 (zhìgōng) / 义工</b>: Tình nguyện viên — HSK dùng <b>志愿者</b>.</li>
+                            <li>• <b>影本 (yǐngběn)</b>: Bản photo — HSK dùng <b>复印件</b>.</li>
+                            <li>• <b>套房 (tàofáng)</b>: Phòng trọ khép kín có WC riêng — HSK hiểu là căn hộ suite lớn.</li>
+                            <li>• <b>机车 / 计程车</b> (liên quan <b>招呼站</b>): Ở Đài <b>计程车</b> là taxi (HSK: 出租车).</li>
+                            <li>• <b>原住民 (yuánzhùmín)</b>: Người bản địa Đài Loan — HSK dùng <b>土著 / 少数民族</b>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 2 -->
+                    <div class="p-5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-3">
+                        <div class="flex items-center gap-2 text-indigo-800 font-bold text-base">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-200 flex items-center justify-center text-xs">2</span>
+                            Khác biệt thanh điệu & phát âm chuẩn Đài Loan (zh-TW)
+                        </div>
+                        <ul class="text-sm text-slate-700 space-y-2">
+                            <li>• <b>讯息</b>: Đài đọc <b>xùnxí</b> (thanh 2), HSK đọc xùnxī (thanh 1).</li>
+                            <li>• <b>垃圾</b>: Đài đọc <b>lèsè</b>, HSK đọc lājī.</li>
+                            <li>• <b>星期</b>: Đài thường đọc <b>xīngqí</b>, HSK đọc xīngqī.</li>
+                            <li>• <b>研究</b>: Đài đọc <b>yánjiù</b> (thanh 4), HSK đọc yánjiū (thanh 1).</li>
+                            <li>• <b>企业</b>: Đài đọc <b>qìyè</b> (thanh 4), HSK đọc qǐyè (thanh 3).</li>
+                            <li>• <b>稍微</b>: Đài hay đọc <b>shāowéi</b> (thanh 2), HSK đọc shāowēi (thanh 1).</li>
+                            <li>• <b>品质 / 质量</b>: Đài dùng <b>品质 (pǐnzhí - thanh 2)</b> cho chất lượng sản phẩm, ít dùng 质量 như HSK.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 3 -->
+                    <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-3">
+                        <div class="flex items-center gap-2 text-emerald-800 font-bold text-base">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-200 flex items-center justify-center text-xs">3</span>
+                            Khác biệt sắc thái & khẩu ngữ đời sống
+                        </div>
+                        <ul class="text-sm text-slate-700 space-y-2">
+                            <li>• <b>挺 (tǐng)</b>: Ngoài nghĩa "rất" (HSK), ở Đài còn là động từ <b>"ủng hộ, bênh vực"</b> (vd: 我挺你 = Tôi ủng hộ bạn).</li>
+                            <li>• <b>抓狂 (zhuākuáng)</b>: Khẩu ngữ Đài Loan nghĩa là <b>"phát điên, nổi khùng"</b> (HSK dùng 崩溃 / 发疯).</li>
+                            <li>• <b>赞 (zàn)</b>: Ngoài khen ngợi, Đài dùng làm tính từ <b>"tuyệt vời, đỉnh"</b> và động từ <b>"bấm like"</b>.</li>
+                            <li>• <b>肉麻 (ròumá)</b>: Chỉ lời nói/hành động <b>"sến súa, nổi da gà"</b> (rất hay dùng trong giao tiếp Đài).</li>
+                            <li>• <b>猫熊 (māoxióng)</b>: Gấu trúc (tên gọi chính thức ở Đài Loan) — HSK gọi ngược lại là <b>熊猫 (xióngmāo)</b>.</li>
+                            <li>• <b>仲介 (zhòngjiè)</b>: Môi giới (nhà đất, việc làm) — HSK viết là <b>中介</b>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Group 4 -->
+                    <div class="p-5 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-3">
+                        <div class="flex items-center gap-2 text-rose-800 font-bold text-base">
+                            <span class="w-7 h-7 rounded-lg bg-rose-200 flex items-center justify-center text-xs">4</span>
+                            Từ đồng âm/gần hình dễ nhầm trong danh sách
+                        </div>
+                        <ul class="text-sm text-slate-700 space-y-2">
+                            <li>• <b>师父 (shīfu)</b> vs <b>师傅 (shīfù)</b>: 师父 là thầy dạy võ/tu hành; 师傅 gọi bác tài xế, thợ lành nghề.</li>
+                            <li>• <b>预定 (yùdìng)</b> vs <b>预订 (yùdìng)</b>: 预定 là dự định kế hoạch; 预订 là đặt trước vé/phòng/bàn.</li>
+                            <li>• <b>同行 (tóngháng)</b> vs <b>同行 (tóngxíng)</b>: tóngháng là đồng nghiệp cùng ngành; tóngxíng là cùng đi chung đường.</li>
+                            <li>• <b>实验 (shíyàn)</b> vs <b>试验 (shìyàn)</b>: 实验 là thí nghiệm khoa học; 试验 là thử nghiệm sản phẩm/phương án mới.</li>
+                            <li>• <b>涨 (zhǎng)</b> vs <b>涨 (zhàng)</b>: zhǎng là tăng giá/nước dâng; zhàng là phình ra/đỏ bừng mặt.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Message Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        Thông báo
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. COMPLETE DEDUPLICATED VOCABULARY DATA FROM ALL 23 PAGES OF B2_2.PDF
+        // =========================================================================
+        // Format: [Hanzi, Pinyin, HanViet, Meaning, POS, HSK_Note]
+        // Note: Exact duplicates across the 23 pages (e.g., 外形/外型, 喜剧/戏剧, 涨/涨, 同行/同行, 预定/预订, 实验/试验)
+        // have been carefully inspected: distinct meanings/characters are preserved with clear notes, exact identical duplicates removed.
+        const RAW_WORDS = [
+            // --- PAGE 1 ---
+            ["权势", "quánshì", "QUYỀN THẾ", "quyền thế", "Danh từ", ""],
+            ["全体", "quántǐ", "TOÀN THỂ", "toàn thể", "Danh từ", ""],
+            ["拳头", "quántou", "QUYỀN ĐẦU", "nắm đấm", "Danh từ", ""],
+            ["全职", "quánzhí", "TOÀN CHỨC", "toàn thời gian, chuyên trách", "Tính từ / Danh từ", ""],
+            ["劝告", "quàngào", "KHUYẾN CÁO", "khuyên, khuyên bảo", "Động từ", ""],
+            ["缺乏", "quēfá", "KHUYẾT PHẠP", "thiếu, thiếu hụt", "Động từ", ""],
+            ["确保", "quèbǎo", "XÁC BẢO", "bảo đảm", "Động từ", ""],
+            ["群体", "qúntǐ", "QUẦN THỂ", "tập thể, nhóm (người)", "Danh từ", ""],
+            ["绕", "rào", "NHIỄU", "đi vòng, vòng quanh; quấn", "Động từ", ""],
+            ["缺少", "quēshǎo", "KHUYẾT THIỂU", "thiếu", "Động từ", ""],
+            ["确立", "quèlì", "XÁC LẬP", "xác lập, thiết lập", "Động từ", ""],
+            ["群众", "qúnzhòng", "QUẦN CHÚNG", "quần chúng", "Danh từ", ""],
+            ["热爱", "rè'ài", "NHIỆT ÁI", "yêu tha thiết, nhiệt tình yêu", "Động từ", ""],
+            ["缺失", "quēshī", "KHUYẾT THẤT", "thiếu sót, khiếm khuyết", "Danh từ / Động từ", "Đài Loan dùng rất phổ biến trong văn bản hành chính/báo chí"],
+            ["确认", "quèrèn", "XÁC NHẬN", "xác nhận", "Động từ", ""],
+            ["然而", "rán'ér", "NHIÊN NHI", "tuy nhiên, thế nhưng", "Liên từ", ""],
+            ["热带", "rèdài", "NHIỆT ĐỚI", "nhiệt đới", "Danh từ", ""],
+            ["缺席", "quēxí", "KHUYẾT TỊCH", "vắng mặt", "Động từ", ""],
+            ["确实", "quèshí", "XÁC THỰC", "quả thực, đúng là", "Phó từ / Tính từ", ""],
+            ["燃烧", "ránshāo", "NHIÊN THIÊU", "đốt cháy, bốc cháy", "Động từ", ""],
+            ["热烈", "rèliè", "NHIỆT LIỆT", "nhiệt liệt, sôi nổi", "Tính từ", ""],
+            ["缺陷", "quēxiàn", "KHUYẾT HÃM", "khuyết điểm, khiếm khuyết", "Danh từ", ""],
+            ["确信", "quèxìn", "XÁC TÍN", "tin chắc", "Động từ", ""],
+            ["染", "rǎn", "NHIỄM", "nhuộm; nhiễm (bệnh, thói quen)", "Động từ", ""],
+            ["人潮", "réncháo", "NHÂN TRIỀU", "dòng người, biển người", "Danh từ", "Đài Loan hay dùng (HSK hay dùng 人流)"],
+            ["人格", "réngé", "NHÂN CÁCH", "nhân cách", "Danh từ", ""],
+            ["人工", "réngōng", "NHÂN CÔNG", "nhân tạo, thủ công (do người làm)", "Tính từ / Danh từ", ""],
+            ["人际", "rénjì", "NHÂN TẾ", "quan hệ giữa người với người", "Danh từ", ""],
+            ["人家", "rénjia", "NHÂN GIA", "người ta, người khác; (nói về mình) người ta", "Đại từ", ""],
+            ["人间", "rénjiān", "NHÂN GIAN", "nhân gian, trần gian", "Danh từ", ""],
+            ["人气", "rénqì", "NHÂN KHÍ", "sự được yêu thích, độ nổi tiếng", "Danh từ", ""],
+            ["人情味", "rénqíngwèi", "NHÂN TÌNH VỊ", "tình người, sự ấm áp tình người", "Danh từ", "Từ cửa miệng khen văn hóa Đài Loan"],
+            ["人权", "rénquán", "NHÂN QUYỀN", "nhân quyền", "Danh từ", ""],
+            ["人山人海", "rénshānrénhǎi", "NHÂN SƠN NHÂN HẢI", "biển người, người đông nghịt", "Thành ngữ / Cụm", ""],
+            ["人民币", "rénmínbì", "NHÂN DÂN TỆ", "nhân dân tệ", "Danh từ", ""],
+            ["人事", "rénshì", "NHÂN SỰ", "nhân sự", "Danh từ", ""],
+            ["人选", "rénxuǎn", "NHÂN TUYỂN", "người được chọn, ứng viên", "Danh từ", ""],
+            ["人士", "rénshì", "NHÂN SĨ", "nhân sĩ, giới (những người thuộc một lĩnh vực)", "Danh từ", ""],
+            ["人体", "réntǐ", "NHÂN THỂ", "cơ thể người", "Danh từ", ""],
+            ["人心", "rénxīn", "NHÂN TÂM", "lòng người", "Danh từ", ""],
+            ["人性", "rénxìng", "NHÂN TÍNH", "nhân tính, bản tính con người", "Danh từ", ""],
+            ["人员", "rényuán", "NHÂN VIÊN", "nhân viên, nhân sự", "Danh từ", ""],
+            ["人缘", "rényuán", "NHÂN DUYÊN", "sự được lòng mọi người, quan hệ với mọi người", "Danh từ", ""],
+            ["忍耐", "rěnnài", "NHẪN NẠI", "nhẫn nại, chịu đựng", "Động từ", ""],
+            ["忍受", "rěnshòu", "NHẪN THỤ", "chịu đựng, cam chịu", "Động từ", ""],
+
+            // --- PAGE 2 ---
+            ["任", "rèn", "NHIỆM", "đảm nhiệm, giữ (chức vụ); mặc kệ, tùy", "Động từ / Giới từ", ""],
+            ["日落", "rìluò", "NHẬT LẠC", "hoàng hôn, mặt trời lặn", "Danh từ", ""],
+            ["融入", "róngrù", "DUNG NHẬP", "hòa nhập", "Động từ", ""],
+            ["如此", "rúcǐ", "NHƯ THỬ", "như vậy, như thế", "Đại từ", ""],
+            ["软弱", "ruǎnruò", "NHUYỄN NHƯỢC", "yếu đuối, mềm yếu", "Tính từ", ""],
+            ["认错", "rèncuò", "NHẬN THÁC", "nhận lỗi", "Động từ", ""],
+            ["日夜", "rìyè", "NHẬT DẠ", "ngày đêm", "Danh từ / Phó từ", ""],
+            ["揉", "róu", "NHU", "xoa, dụi, nhào (bột)", "Động từ", ""],
+            ["如何", "rúhé", "NHƯ HÀ", "như thế nào, làm sao", "Đại từ", ""],
+            ["软体", "ruǎntǐ", "NHUYỄN THỂ", "phần mềm", "Danh từ", "Khác HSK: HSK dùng 软件 (ruǎnjiàn)"],
+            ["认定", "rèndìng", "NHẬN ĐỊNH", "nhận định, khẳng định", "Động từ", ""],
+            ["日益", "rìyì", "NHẬT ÍCH", "ngày càng", "Phó từ", ""],
+            ["柔软", "róuruǎn", "NHU NHUYỄN", "mềm mại", "Tính từ", ""],
+            ["如同", "rútóng", "NHƯ ĐỒNG", "giống như, như", "Động từ", ""],
+            ["弱点", "ruòdiǎn", "NHƯỢC ĐIỂM", "điểm yếu, nhược điểm", "Danh từ", ""],
+            ["认同", "rèntóng", "NHẬN ĐỒNG", "đồng tình, tán thành", "Động từ", ""],
+            ["融合", "rónghé", "DUNG HỢP", "dung hợp, hòa quyện", "Động từ", ""],
+            ["肉麻", "ròumá", "NHỤC MA", "sến súa, nghe nổi da gà", "Tính từ", "Khẩu ngữ Đài Loan dùng rất nhiều"],
+            ["如意", "rúyì", "NHƯ Ý", "như ý, vừa ý", "Tính từ", ""],
+            ["塞", "sāi", "TẮC", "nhét, nhồi; tắc (đường)", "Động từ", "Đài Loan hay nói 塞车 (tắc đường) - HSK hay dùng 堵车"],
+            ["仍旧", "réngjiù", "NHƯNG CỰU", "vẫn, vẫn như cũ", "Phó từ", ""],
+            ["融化", "rónghuà", "DUNG HÓA", "tan, tan chảy", "Động từ", ""],
+            ["肉体", "ròutǐ", "NHỤC THỂ", "thể xác, cơ thể", "Danh từ", ""],
+            ["入学", "rùxué", "NHẬP HỌC", "nhập học", "Động từ", ""],
+            ["散", "sàn", "TÁN", "tan, giải tán; tản ra", "Động từ", ""],
+            ["散发", "sànfā", "TÁN PHÁT", "tỏa ra, toát ra", "Động từ", ""],
+            ["散心", "sànxīn", "TÁN TÂM", "giải khuây, khuây khỏa", "Động từ", ""],
+            ["艘", "sōu", "TAO", "chiếc (tàu, thuyền)", "Lượng từ", ""],
+            ["扫除", "sǎochú", "TẢO TRỪ", "quét dọn, dọn dẹp; diệt trừ", "Động từ", ""],
+            ["色情", "sèqíng", "SẮC TÌNH", "khiêu dâm, đồi trụy", "Tính từ / Danh từ", ""],
+            ["杀害", "shāhài", "SÁT HẠI", "giết hại, sát hại", "Động từ", ""],
+            ["杀价", "shājià", "SÁT GIÁ", "mặc cả, trả giá", "Động từ", "Đài Loan dùng 杀价 (HSK hay dùng 砍价 / 还价)"],
+            ["沙漠", "shāmò", "SA MẠC", "sa mạc", "Danh từ", ""],
+            ["傻", "shǎ", "SỌA", "ngốc, khờ", "Tính từ", ""],
+            ["傻瓜", "shǎguā", "SỌA QUA", "đồ ngốc, kẻ khờ", "Danh từ", ""],
+            ["傻事", "shǎshì", "SỌA SỰ", "chuyện ngốc nghếch, việc dại dột", "Danh từ", ""],
+            ["晒", "shài", "SÁI", "phơi (nắng); rám nắng", "Động từ", ""],
+            ["扇", "shān", "PHIẾN", "quạt, phe phẩy", "Động từ", ""],
+            ["山谷", "shāngǔ", "SƠN CỐC", "thung lũng", "Danh từ", ""],
+            ["山脚", "shānjiǎo", "SƠN CƯỚC", "chân núi", "Danh từ", ""],
+            ["山坡", "shānpō", "SƠN PHA", "sườn núi, dốc núi", "Danh từ", ""],
+            ["闪", "shǎn", "THIỂM", "tránh, né; lóe, chớp", "Động từ", ""],
+            ["善良", "shànliáng", "THIỆN LƯƠNG", "lương thiện, tốt bụng", "Tính từ", ""],
+            ["伤口", "shāngkǒu", "THƯƠNG KHẨU", "vết thương", "Danh từ", ""],
+            ["伤脑筋", "shāngnǎojīn", "THƯƠNG NÃO CÂN", "đau đầu, nhức óc (vì khó giải quyết)", "Tính từ / Cụm", ""],
+            ["赏", "shǎng", "THƯỞNG", "ngắm, thưởng thức; thưởng", "Động từ", ""],
+            ["上场", "shàngchǎng", "THƯỢNG TRƯỜNG", "ra sân, vào sân; lên sân khấu", "Động từ", ""],
+            ["上当", "shàngdàng", "THƯỢNG ĐÁNG", "mắc lừa, bị lừa", "Động từ", ""],
+            ["上升", "shàngshēng", "THƯỢNG THĂNG", "tăng lên, đi lên", "Động từ", ""],
+            ["上市", "shàngshì", "THƯỢNG THỊ", "niêm yết, lên sàn; tung ra thị trường", "Động từ", ""],
+
+            // --- PAGE 3 ---
+            ["上述", "shàngshù", "THƯỢNG THUẬT", "nêu trên, kể trên", "Tính từ", ""],
+            ["上演", "shàngyǎn", "THƯỢNG DIỄN", "công diễn, trình diễn", "Động từ", ""],
+            ["蛇", "shé", "XÀ", "con rắn", "Danh từ", ""],
+            ["设定", "shèdìng", "THIẾT ĐỊNH", "cài đặt, thiết lập", "Động từ / Danh từ", "Đài Loan dùng cho cài đặt điện thoại/máy (HSK dùng 设置)"],
+            ["社群", "shèqún", "XÃ QUẦN", "cộng đồng, nhóm; mạng xã hội (社群网站)", "Danh từ", "Đài Loan: 社群网站 = Mạng xã hội (HSK: 社交网站)"],
+            ["深入", "shēnrù", "THÂM NHẬP", "sâu sắc, đi sâu", "Động từ / Tính từ", ""],
+            ["神经", "shénjīng", "THẦN KINH", "thần kinh", "Danh từ", ""],
+            ["肾脏", "shènzàng", "THẬN TẠNG", "thận", "Danh từ", ""],
+            ["生理", "shēnglǐ", "SINH LÝ", "sinh lý", "Danh từ", ""],
+            ["上司", "shàngsī", "THƯỢNG TY", "cấp trên, sếp", "Danh từ", ""],
+            ["上瘾", "shàngyǐn", "THƯỢNG ẨN", "nghiện", "Động từ", ""],
+            ["舌头", "shétou", "THIỆT ĐẦU", "cái lưỡi", "Danh từ", ""],
+            ["设法", "shèfǎ", "THIẾT PHÁP", "tìm cách", "Động từ", ""],
+            ["摄氏", "shèshì", "NHIẾP THỊ", "độ C, độ bách phân", "Danh từ", ""],
+            ["身心", "shēnxīn", "THÂN TÂM", "thể chất và tinh thần", "Danh từ", ""],
+            ["神秘", "shénmì", "THẦN BÍ", "thần bí, bí ẩn", "Tính từ", ""],
+            ["升", "shēng", "THĂNG", "lên, nâng lên, thăng", "Động từ", ""],
+            ["生态", "shēngtài", "SINH THÁI", "sinh thái", "Danh từ", ""],
+            ["上锁", "shàngsuǒ", "THƯỢNG TỎA", "khóa (lại)", "Động từ", "Đài Loan hay dùng 上锁 (HSK hay dùng 锁上)"],
+            ["上涨", "shàngzhǎng", "THƯỢNG TRƯỞNG", "tăng giá, tăng lên", "Động từ", ""],
+            ["舍不得", "shěbùde", "XẢ BẤT ĐẮC", "không nỡ, tiếc", "Động từ", ""],
+            ["社工", "shègōng", "XÃ CÔNG", "nhân viên công tác xã hội", "Danh từ", "Từ chuẩn Đài Loan"],
+            ["社团", "shètuán", "XÃ ĐOÀN", "câu lạc bộ, đoàn thể (ở trường)", "Danh từ", "Đài Loan: 社团 = CLB sinh viên"],
+            ["身影", "shēnyǐng", "THÂN ẢNH", "bóng dáng", "Danh từ", ""],
+            ["神奇", "shénqí", "THẦN KỲ", "thần kỳ, kỳ diệu", "Tính từ", ""],
+            ["生存", "shēngcún", "SINH TỒN", "sinh tồn, tồn tại", "Động từ", ""],
+            ["声响", "shēngxiǎng", "THANH HƯỞNG", "tiếng động, âm thanh", "Danh từ", ""],
+            ["上台", "shàngtái", "THƯỢNG ĐÀI", "lên sân khấu, lên bục; nhậm chức", "Động từ", ""],
+            ["稍微", "shāowéi", "SẢO VI", "hơi, một chút", "Phó từ", "Đài đọc shāowéi (thanh 2), HSK đọc shāowēi (thanh 1)"],
+            ["舍得", "shěde", "XẢ ĐẮC", "nỡ, chịu bỏ ra", "Động từ", ""],
+            ["社交", "shèjiāo", "XÃ GIAO", "giao tiếp xã hội, giao lưu", "Động từ / Danh từ", ""],
+            ["摄影", "shèyǐng", "NHIẾP ẢNH", "chụp ảnh, nhiếp ảnh, quay phim", "Động từ / Danh từ", "Đài Loan dùng cả cho quay phim/chụp ảnh"],
+            ["深远", "shēnyuǎn", "THÂM VIỄN", "sâu xa, sâu rộng", "Tính từ", ""],
+            ["神圣", "shénshèng", "THẦN THÁNH", "thiêng liêng, thần thánh", "Tính từ", ""],
+            ["生动", "shēngdòng", "SINH ĐỘNG", "sinh động", "Tính từ", ""],
+            ["升学", "shēngxué", "THĂNG HỌC", "học lên (cấp cao hơn)", "Động từ", ""],
+            ["上下", "shàngxià", "THƯỢNG HẠ", "trên dưới; khoảng chừng", "Danh từ", ""],
+            ["烧香", "shāoxiāng", "THIÊU HƯƠNG", "thắp hương", "Động từ", ""],
+            ["射", "shè", "XẠ", "bắn, phóng", "Động từ", ""],
+            ["设立", "shèlì", "THIẾT LẬP", "thành lập, thiết lập", "Động từ", ""],
+            ["身旁", "shēnpáng", "THÂN BÀNG", "bên cạnh, bên mình", "Danh từ", ""],
+            ["神话", "shénhuà", "THẦN THOẠI", "thần thoại", "Danh từ", ""],
+            ["神仙", "shénxiān", "THẦN TIÊN", "thần tiên", "Danh từ", ""],
+            ["生火", "shēnghuǒ", "SINH HỎA", "nhóm lửa, nhen lửa", "Động từ", ""],
+            ["绳子", "shéngzi", "THĂNG TỬ", "sợi dây, dây thừng", "Danh từ", ""],
+            ["剩余", "shèngyú", "THẶNG DƯ", "dư, còn lại", "Động từ / Danh từ", ""],
+            ["诗", "shī", "THI", "thơ, bài thơ", "Danh từ", ""],
+            ["师父", "shīfu", "SƯ PHỤ", "sư phụ, thầy (dạy nghề, võ, tu hành)", "Danh từ", "Phân biệt với 师傅 (thợ, tài xế)"],
+            ["师傅", "shīfù", "SƯ PHỤ", "thợ cả, bác (gọi thợ, tài xế)", "Danh từ", "Phân biệt với 师父 (thầy dạy võ/tu hành)"],
+            ["失去", "shīqù", "THẤT KHỨ", "mất, đánh mất", "Động từ", ""],
+
+            // --- PAGE 4 ---
+            ["诗人", "shīrén", "THI NHÂN", "nhà thơ", "Danh từ", ""],
+            ["食材", "shícái", "THỰC TÀI", "nguyên liệu nấu ăn", "Danh từ", ""],
+            ["时刻", "shíkè", "THỜI KHẮC", "thời khắc, giờ phút", "Danh từ / Phó từ", ""],
+            ["实习", "shíxí", "THỰC TẬP", "thực tập", "Động từ", ""],
+            ["十足", "shízú", "THẬP TÚC", "đầy đủ, tràn đầy, mười phần", "Tính từ / Phó từ", ""],
+            ["世代", "shìdài", "THẾ ĐẠI", "thế hệ, đời", "Danh từ", ""],
+            ["事件", "shìjiàn", "SỰ KIỆN", "sự kiện, vụ việc", "Danh từ", ""],
+            ["视为", "shìwéi", "THỊ VI", "coi là, xem như", "Động từ", ""],
+            ["失业", "shīyè", "THẤT NGHIỆP", "thất nghiệp", "Động từ", ""],
+            ["时光", "shíguāng", "THỜI QUANG", "thời gian, năm tháng, quãng đời", "Danh từ", ""],
+            ["时空", "shíkōng", "THỜI KHÔNG", "không gian và thời gian", "Danh từ", ""],
+            ["实验", "shíyàn", "THỰC NGHIỆM", "thí nghiệm", "Danh từ / Động từ", "Phân biệt với 试验 (thử nghiệm)"],
+            ["使", "shǐ", "SỬ", "khiến, làm cho; dùng, sử dụng", "Động từ", ""],
+            ["示范", "shìfàn", "THỊ PHẠM", "làm mẫu, thị phạm", "Động từ", ""],
+            ["视觉", "shìjué", "THỊ GIÁC", "thị giác", "Danh từ", ""],
+            ["事务", "shìwù", "SỰ VỤ", "công việc, sự vụ", "Danh từ", ""],
+            ["师长", "shīzhǎng", "SƯ TRƯỞNG", "thầy cô, các thầy cô giáo", "Danh từ", "Ở Đài Loan 师长 dùng để gọi chung các thầy cô giáo"],
+            ["实话", "shíhuà", "THỰC THOẠI", "lời nói thật, sự thật", "Danh từ", ""],
+            ["实力", "shílì", "THỰC LỰC", "thực lực", "Danh từ", ""],
+            ["石油", "shíyóu", "THẠCH DU", "dầu mỏ", "Danh từ", ""],
+            ["使得", "shǐde", "SỬ ĐẮC", "khiến cho, làm cho", "Động từ", ""],
+            ["是非", "shìfēi", "THỊ PHI", "đúng sai, thị phi", "Danh từ", ""],
+            ["势力", "shìlì", "THẾ LỰC", "thế lực", "Danh từ", ""],
+            ["事先", "shìxiān", "SỰ TIÊN", "trước, sẵn từ trước", "Danh từ / Phó từ", ""],
+            ["狮子", "shīzi", "SƯ TỬ", "sư tử", "Danh từ", ""],
+            ["时机", "shíjī", "THỜI CƠ", "thời cơ", "Danh từ", ""],
+            ["十全十美", "shíquánshíměi", "THẬP TOÀN THẬP MỸ", "hoàn hảo, thập toàn thập mỹ", "Thành ngữ / Cụm", ""],
+            ["实在", "shízài", "THỰC TẠI", "thật sự, quả thực", "Tính từ / Phó từ", ""],
+            ["始终", "shǐzhōng", "THỦY CHUNG", "trước sau vẫn, từ đầu đến cuối", "Phó từ", ""],
+            ["是否", "shìfǒu", "THỊ PHỦ", "có ... hay không", "Phó từ", ""],
+            ["市民", "shìmín", "THỊ DÂN", "thị dân, người dân thành phố", "Danh từ", ""],
+            ["视线", "shìxiàn", "THỊ TUYẾN", "tầm nhìn, ánh nhìn", "Danh từ", ""],
+            ["失踪", "shīzōng", "THẤT TUNG", "mất tích", "Động từ", ""],
+            ["实践", "shíjiàn", "THỰC TIỄN", "thực hành, thực hiện (trong thực tế)", "Động từ / Danh từ", ""],
+            ["时速", "shísù", "THỜI TỐC", "vận tốc (theo giờ)", "Danh từ", ""],
+            ["石子", "shízi", "THẠCH TỬ", "hòn sỏi, đá cuội", "Danh từ", ""],
+            ["士兵", "shìbīng", "SĨ BINH", "binh sĩ, người lính", "Danh từ", ""],
+            ["事故", "shìgù", "SỰ CỐ", "tai nạn, sự cố", "Danh từ", ""],
+            ["事实上", "shìshíshàng", "SỰ THỰC THƯỢNG", "thực ra, trên thực tế", "Phó từ / Cụm", ""],
+            ["事项", "shìxiàng", "SỰ HẠNG", "hạng mục, điều khoản (cần lưu ý)", "Danh từ", ""],
+            ["试验", "shìyàn", "THÍ NGHIỆM", "thử nghiệm", "Động từ / Danh từ", "Phân biệt với 实验 (thí nghiệm khoa học)"],
+            ["式样", "shìyàng", "THỨC DẠNG", "kiểu dáng, mẫu mã", "Danh từ", ""],
+            ["视野", "shìyě", "THỊ DÃ", "tầm nhìn", "Danh từ", ""],
+            ["适用", "shìyòng", "THÍCH DỤNG", "áp dụng, phù hợp", "Động từ", ""],
+            ["收藏", "shōucáng", "THU TÀNG", "sưu tầm, sưu tập", "Động từ", ""],
+            ["收获", "shōuhuò", "THU HOẠCH", "thu hoạch, thành quả", "Động từ / Danh từ", ""],
+            ["收拾", "shōushí", "THU THẬP", "dọn dẹp, thu dọn", "Động từ", ""],
+            ["手背", "shǒubèi", "THỦ BỐI", "mu bàn tay", "Danh từ", ""],
+            ["手臂", "shǒubì", "THỦ TÝ", "cánh tay", "Danh từ", ""],
+            ["手册", "shǒucè", "THỦ SÁCH", "sổ tay, cẩm nang", "Danh từ", ""],
+
+            // --- PAGE 5 ---
+            ["手电筒", "shǒudiàntǒng", "THỦ ĐIỆN ĐỒNG", "đèn pin", "Danh từ", ""],
+            ["手段", "shǒuduàn", "THỦ ĐOẠN", "thủ đoạn, biện pháp", "Danh từ", ""],
+            ["手工", "shǒugōng", "THỦ CÔNG", "thủ công, làm bằng tay", "Danh từ / Tính từ", ""],
+            ["守护", "shǒuhù", "THỦ HỘ", "bảo vệ, che chở", "Động từ", ""],
+            ["手忙脚乱", "shǒumángjiǎoluàn", "THỦ MANG CƯỚC LOẠN", "luống cuống tay chân", "Thành ngữ / Cụm", ""],
+            ["手势", "shǒushì", "THỦ THẾ", "cử chỉ tay, động tác tay", "Danh từ", ""],
+            ["手腕", "shǒuwàn", "THỦ UYỂN", "cổ tay", "Danh từ", ""],
+            ["手下", "shǒuxià", "THỦ HẠ", "cấp dưới, thuộc hạ", "Danh từ", ""],
+            ["手心", "shǒuxīn", "THỦ TÂM", "lòng bàn tay", "Danh từ", ""],
+            ["手续", "shǒuxù", "THỦ TỤC", "thủ tục", "Danh từ", ""],
+            ["手掌", "shǒuzhǎng", "THỦ CHƯỞNG", "bàn tay, lòng bàn tay", "Danh từ", ""],
+            ["梳", "shū", "SƠ", "chải (tóc)", "Động từ", ""],
+            ["书写", "shūxiě", "THƯ TẢ", "viết", "Động từ", ""],
+            ["束", "shù", "THÚC", "bó (hoa)", "Lượng từ", ""],
+            ["树叶", "shùyè", "THỤ DIỆP", "lá cây", "Danh từ", ""],
+            ["双胞胎", "shuāngbāotāi", "SONG BÀO THAI", "cặp song sinh", "Danh từ", ""],
+            ["售", "shòu", "THỤ", "bán", "Động từ", ""],
+            ["书本", "shūběn", "THƯ BẢN", "sách vở", "Danh từ", ""],
+            ["书信", "shūxìn", "THƯ TÍN", "thư từ", "Danh từ", ""],
+            ["数据", "shùjù", "SỐ CỨ", "dữ liệu, số liệu", "Danh từ", ""],
+            ["树枝", "shùzhī", "THỤ CHI", "cành cây", "Danh từ", ""],
+            ["双亲", "shuāngqīn", "SONG THÂN", "cha mẹ, song thân", "Danh từ", ""],
+            ["受害", "shòuhài", "THỤ HẠI", "bị hại", "Động từ", ""],
+            ["书籍", "shūjí", "THƯ TỊCH", "sách, sách vở", "Danh từ", ""],
+            ["属", "shǔ", "THUỘC", "thuộc; tuổi (con giáp)", "Động từ", ""],
+            ["树林", "shùlín", "THỤ LÂM", "rừng cây", "Danh từ", ""],
+            ["摔", "shuāi", "SUẤT", "ngã, té; quăng, ném mạnh", "Động từ", ""],
+            ["水分", "shuǐfèn", "THỦY PHÂN", "nước, độ ẩm (trong cơ thể, thực phẩm)", "Danh từ", ""],
+            ["受苦", "shòukǔ", "THỤ KHỔ", "chịu khổ", "Động từ", ""],
+            ["书面", "shūmiàn", "THƯ DIỆN", "bằng văn bản, viết", "Tính từ", ""],
+            ["暑期", "shǔqí", "THỬ KỲ", "kỳ nghỉ hè, mùa hè", "Danh từ", "Đài đọc shǔqí (thanh 2), HSK đọc shǔqī (thanh 1)"],
+            ["数目", "shùmù", "SỐ MỤC", "số lượng, con số", "Danh từ", ""],
+            ["摔跤", "shuāijiāo", "SUẤT GIAO", "ngã, té ngã", "Động từ", ""],
+            ["水沟", "shuǐgōu", "THỦY CÂU", "mương, rãnh thoát nước", "Danh từ", ""],
+            ["寿命", "shòumìng", "THỌ MỆNH", "tuổi thọ", "Danh từ", ""],
+            ["舒适", "shūshì", "THƯ THÍCH", "thoải mái, dễ chịu", "Tính từ", ""],
+            ["属于", "shǔyú", "THUỘC Ư", "thuộc về", "Động từ", ""],
+            ["数位", "shùwèi", "SỐ VỊ", "kỹ thuật số, số hóa", "Tính từ / Danh từ", "Khác HSK: Đài dùng 数位 (HSK dùng 数码 / 数字)"],
+            ["水管", "shuǐguǎn", "THỦY QUẢN", "ống nước", "Danh từ", ""],
+            ["水库", "shuǐkù", "THỦY KHỐ", "hồ chứa nước", "Danh từ", ""],
+            ["税制", "shuìzhì", "THUẾ CHẾ", "chế độ thuế", "Danh từ", ""],
+            ["水平", "shuǐpíng", "THỦY BÌNH", "mặt phẳng ngang; trình độ (Đài Loan hay nói 水准)", "Danh từ", "Đài Loan: 水平 = mặt bằng/mực nước; 水准 = trình độ"],
+            ["顺", "shùn", "THUẬN", "thuận, suôn sẻ, trôi chảy", "Tính từ / Động từ", ""],
+            ["水灾", "shuǐzāi", "THỦY TAI", "lũ lụt, nạn lụt", "Danh từ", ""],
+            ["顺道", "shùndào", "THUẬN ĐẠO", "tiện đường, nhân tiện", "Phó từ", "Đài Loan hay dùng 顺道 (HSK hay dùng 顺便 / 顺路)"],
+            ["税", "shuì", "THUẾ", "thuế", "Danh từ", ""],
+            ["顺序", "shùnxù", "THUẬN TỰ", "thứ tự, trình tự", "Danh từ", ""],
+            ["率领", "shuàilǐng", "SUẤT LĨNH", "dẫn dắt, chỉ huy, thống lĩnh", "Động từ", ""],
+            ["说服", "shuìfú", "THUYẾT PHỤC", "thuyết phục", "Động từ", "Đài đọc chuẩn shuìfú (HSK hiện đọc shuōfú)"],
+            ["顺眼", "shùnyǎn", "THUẬN NHÃN", "thuận mắt, ưa nhìn", "Tính từ", ""],
+
+            // --- PAGE 6 ---
+            ["说谎", "shuōhuǎng", "THUYẾT HOANG", "nói dối", "Động từ", ""],
+            ["硕士", "shuòshì", "THẠC SĨ", "thạc sĩ", "Danh từ", ""],
+            ["私底下", "sīdǐxià", "TƯ ĐỂ HẠ", "lén, riêng tư, sau lưng", "Phó từ", "Khẩu ngữ Đài Loan rất phổ biến"],
+            ["私立", "sīlì", "TƯ LẬP", "tư thục, dân lập", "Tính từ", ""],
+            ["思念", "sīniàn", "TƯ NIỆM", "nhớ nhung, tưởng nhớ", "Động từ", ""],
+            ["私人", "sīrén", "TƯ NHÂN", "riêng, cá nhân, tư nhân", "Tính từ / Danh từ", ""],
+            ["私事", "sīshì", "TƯ SỰ", "việc riêng", "Danh từ", ""],
+            ["思想", "sīxiǎng", "TƯ TƯỞNG", "tư tưởng, suy nghĩ", "Danh từ", ""],
+            ["寺", "sì", "TỰ", "chùa", "Danh từ", ""],
+            ["四方", "sìfāng", "TỨ PHƯƠNG", "bốn phương", "Danh từ", ""],
+            ["似乎", "sìhū", "TỰ HỒ", "dường như, hình như", "Phó từ", ""],
+            ["寺庙", "sìmiào", "TỰ MIẾU", "chùa chiền, đền chùa", "Danh từ", ""],
+            ["搜集", "sōují", "SƯU TẬP", "thu thập, sưu tầm", "Động từ", ""],
+            ["搜寻", "sōuxún", "SƯU TẦM", "tìm kiếm (trên mạng)", "Động từ", "Đài dùng 搜寻 (HSK dùng 搜索)"],
+            ["俗话", "súhuà", "TỤC THOẠI", "tục ngữ, câu nói dân gian", "Danh từ", ""],
+            ["俗气", "súqì", "TỤC KHÍ", "quê mùa, tầm thường, thiếu tinh tế", "Tính từ", ""],
+            ["算账", "suànzhàng", "TOÁN TRƯỞNG", "tính tiền, thanh toán; tính sổ (trả đũa)", "Động từ", ""],
+            ["随手", "suíshǒu", "TÙY THỦ", "tiện tay", "Phó từ", ""],
+            ["岁月", "suìyuè", "TUẾ NGUYỆT", "năm tháng, thời gian", "Danh từ", ""],
+            ["塌", "tā", "THÁP", "sập, sụp đổ", "Động từ", ""],
+            ["抬头", "táitóu", "ĐÀI ĐẦU", "ngẩng đầu", "Động từ", ""],
+            ["诉苦", "sùkǔ", "TỐ KHỔ", "kể khổ, than thở", "Động từ", ""],
+            ["随地", "suídì", "TÙY ĐỊA", "bất cứ chỗ nào, khắp nơi", "Phó từ", ""],
+            ["随意", "suíyì", "TÙY Ý", "tùy ý, thoải mái", "Tính từ / Phó từ", ""],
+            ["损坏", "sǔnhuài", "TỔN HOẠI", "hư hỏng, làm hỏng", "Động từ", ""],
+            ["他人", "tārén", "THA NHÂN", "người khác", "Đại từ", ""],
+            ["太空", "tàikōng", "THÁI KHÔNG", "vũ trụ, không gian", "Danh từ", ""],
+            ["宿醉", "sùzuì", "TÚC TÚY", "cơn say dư hôm sau (nôn nao sau khi say rượu)", "Danh từ / Động từ", ""],
+            ["随机", "suíjī", "TÙY CƠ", "ngẫu nhiên", "Tính từ / Phó từ", ""],
+            ["随着", "suízhe", "TÙY TRƯỚC", "cùng với, theo (sự thay đổi của)", "Giới từ", ""],
+            ["损失", "sǔnshī", "TỔN THẤT", "tổn thất, thiệt hại", "Danh từ / Động từ", ""],
+            ["塔", "tǎ", "THÁP", "tháp", "Danh từ", ""],
+            ["太空人", "tàikōngrén", "THÁI KHÔNG NHÂN", "phi hành gia", "Danh từ", "Khác HSK: Đài dùng 太空人 (HSK dùng 宇航员)"],
+            ["酸痛", "suāntòng", "TOAN THỐNG", "đau nhức, ê ẩm", "Tính từ", ""],
+            ["随口", "suíkǒu", "TÙY KHẨU", "buột miệng, nói tùy tiện", "Phó từ", ""],
+            ["碎", "suì", "TOÁI", "vụn, vỡ vụn; (nói) lải nhải", "Tính từ / Động từ", ""],
+            ["缩小", "suōxiǎo", "SÚC TIỂU", "thu nhỏ, rút ngắn", "Động từ", ""],
+            ["踏", "tà", "ĐẠP", "giẫm, đạp; bước lên", "Động từ", ""],
+            ["太平洋", "Tàipíngyáng", "THÁI BÌNH DƯƠNG", "Thái Bình Dương", "Danh từ", ""],
+            ["算命", "suànmìng", "TOÁN MỆNH", "xem bói", "Động từ", ""],
+            ["随身", "suíshēn", "TÙY THÂN", "mang theo bên người", "Tính từ / Phó từ", ""],
+            ["岁数", "suìshù", "TUẾ SỐ", "tuổi tác", "Danh từ", ""],
+            ["所谓", "suǒwèi", "SỞ VỊ", "cái gọi là, gọi là", "Tính từ", ""],
+            ["胎", "tāi", "THAI", "thai; lốp xe", "Danh từ", ""],
+            ["贪", "tān", "THAM", "tham, tham lam", "Động từ / Tính từ", ""],
+            ["贪心", "tānxīn", "THAM TÂM", "tham lam", "Tính từ", ""],
+            ["谈话", "tánhuà", "ĐÀM THOẠI", "nói chuyện, trò chuyện", "Động từ / Danh từ", ""],
+            ["谈论", "tánlùn", "ĐÀM LUẬN", "bàn luận, bàn tán", "Động từ", ""],
+            ["弹性", "tánxìng", "ĐÀN TÍNH", "tính đàn hồi; tính linh hoạt", "Danh từ", ""],
+            ["坦白", "tǎnbái", "THẢN BẠCH", "thẳng thắn, thành thật", "Tính từ / Động từ", ""],
+
+            // --- PAGE 7 ---
+            ["毯子", "tǎnzi", "THẢM TỬ", "cái chăn, cái mền, tấm thảm", "Danh từ", ""],
+            ["叹", "tàn", "THÁN", "thở dài; than thở", "Động từ", ""],
+            ["炭", "tàn", "THÁN", "than (củi)", "Danh từ", ""],
+            ["叹气", "tànqì", "THÁN KHÍ", "thở dài", "Động từ", ""],
+            ["探讨", "tàntǎo", "THÁM THẢO", "nghiên cứu, thảo luận", "Động từ", ""],
+            ["堂", "táng", "ĐƯỜNG", "tiết (học), buổi (học)", "Lượng từ", "Đài Loan: 一堂课 = 1 tiết học (HSK hay dùng 一节课)"],
+            ["逃避", "táobì", "ĐÀO TỊ", "trốn tránh, né tránh", "Động từ", ""],
+            ["逃跑", "táopǎo", "ĐÀO BÀO", "bỏ chạy, chạy trốn", "Động từ", ""],
+            ["逃生", "táoshēng", "ĐÀO SINH", "thoát thân, thoát nạn", "Động từ", ""],
+            ["桃子", "táozi", "ĐÀO TỬ", "quả đào", "Danh từ", ""],
+            ["讨", "tǎo", "THẢO", "đòi (nợ); xin; chuốc lấy", "Động từ", ""],
+            ["套房", "tàofáng", "SÁO PHÒNG", "phòng khép kín (có nhà vệ sinh riêng)", "Danh từ", "Khác HSK: Ở Đài chỉ phòng trọ khép kín có toilet riêng"],
+            ["特产", "tèchǎn", "ĐẶC SẢN", "đặc sản", "Danh từ", ""],
+            ["特地", "tèdì", "ĐẶC ĐỊA", "cố ý, đặc biệt (vì việc đó)", "Phó từ", ""],
+            ["特定", "tèdìng", "ĐẶC ĐỊNH", "đặc định, nhất định, riêng biệt", "Tính từ", ""],
+            ["特殊", "tèshū", "ĐẶC THÙ", "đặc biệt, khác thường", "Tính từ", ""],
+            ["特有", "tèyǒu", "ĐẶC HỮU", "đặc trưng, riêng có", "Tính từ", ""],
+            ["特征", "tèzhēng", "ĐẶC TRƯNG", "đặc điểm, đặc trưng", "Danh từ", ""],
+            ["特质", "tèzhí", "ĐẶC CHẤT", "tố chất, đặc điểm (tính cách)", "Danh từ", ""],
+            ["疼爱", "téng'ài", "ĐÔNG ÁI", "thương yêu, cưng chiều", "Động từ", ""],
+            ["提及", "tíjí", "ĐỀ CẬP", "nhắc đến, đề cập", "Động từ", ""],
+            ["提前", "tíqián", "ĐỀ TIỀN", "sớm hơn, đưa lên trước", "Động từ / Phó từ", ""],
+            ["提问", "tíwèn", "ĐỀ VẤN", "đặt câu hỏi", "Động từ", ""],
+            ["提早", "tízǎo", "ĐỀ TẢO", "sớm hơn, đưa lên trước (thời hạn)", "Động từ / Phó từ", "Đài Loan hay dùng 提早 (HSK hay dùng 提前)"],
+            ["体会", "tǐhuì", "THỂ HỘI", "thể nghiệm, cảm nhận, thấu hiểu", "Động từ / Danh từ", ""],
+            ["体贴", "tǐtiē", "THỂ THIẾP", "chu đáo, biết quan tâm", "Tính từ", ""],
+            ["体温", "tǐwēn", "THỂ ÔN", "thân nhiệt, nhiệt độ cơ thể", "Danh từ", ""],
+            ["体型", "tǐxíng", "THỂ HÌNH", "vóc dáng, thể hình", "Danh từ", ""],
+            ["体验", "tǐyàn", "THỂ NGHIỆM", "trải nghiệm", "Động từ / Danh từ", ""],
+            ["体育", "tǐyù", "THỂ DỤC", "thể dục, thể thao", "Danh từ", ""],
+            ["替代", "tìdài", "THẾ ĐẠI", "thay thế", "Động từ", ""],
+            ["添", "tiān", "THIÊM", "thêm", "Động từ", ""],
+            ["天才", "tiāncái", "THIÊN TÀI", "thiên tài", "Danh từ", ""],
+            ["天赋", "tiānfù", "THIÊN PHÚ", "năng khiếu bẩm sinh, thiên phú", "Danh từ", ""],
+            ["天黑", "tiānhēi", "THIÊN HẮC", "trời tối", "Động từ / Danh từ", ""],
+            ["天亮", "tiānliàng", "THIÊN LƯỢNG", "trời sáng", "Động từ / Danh từ", ""],
+            ["天然", "tiānrán", "THIÊN NHIÊN", "tự nhiên, thiên nhiên", "Tính từ", ""],
+            ["天使", "tiānshǐ", "THIÊN SỨ", "thiên thần", "Danh từ", ""],
+            ["天堂", "tiāntáng", "THIÊN ĐƯỜNG", "thiên đường", "Danh từ", ""],
+            ["天下", "tiānxià", "THIÊN HẠ", "thiên hạ", "Danh từ", ""],
+            ["天性", "tiānxìng", "THIÊN TÍNH", "bản tính, thiên tính", "Danh từ", ""],
+            ["天灾", "tiānzāi", "THIÊN TAI", "thiên tai", "Danh từ", ""],
+            ["天真", "tiānzhēn", "THIÊN CHÂN", "ngây thơ, hồn nhiên", "Tính từ", ""],
+            ["田地", "tiándì", "ĐIỀN ĐỊA", "ruộng đồng, ruộng vườn", "Danh từ", ""],
+            ["甜美", "tiánměi", "ĐIỀM MỸ", "ngọt ngào, ngọt", "Tính từ", ""],
+            ["甜蜜", "tiánmì", "ĐIỀM MẬT", "ngọt ngào, hạnh phúc", "Tính từ", ""],
+            ["田野", "tiányě", "ĐIỀN DÃ", "đồng ruộng, cánh đồng", "Danh từ", ""],
+            ["挑剔", "tiāotī", "KHIÊU THÍCH", "khó tính, hay bắt bẻ", "Tính từ / Động từ", ""],
+            ["挑选", "tiāoxuǎn", "KHIÊU TUYỂN", "chọn lựa, lựa chọn", "Động từ", ""],
+            ["调", "tiáo", "ĐIỀU", "pha, trộn; điều chỉnh", "Động từ", ""],
+
+            // --- PAGE 8 ---
+            ["调味", "tiáowèi", "ĐIỀU VỊ", "nêm gia vị", "Động từ", ""],
+            ["铁马", "tiěmǎ", "THIẾT MÃ", "xe đạp (cách nói Đài Loan)", "Danh từ", "Từ địa phương Đài Loan (HSK: 自行车)"],
+            ["听从", "tīngcóng", "THÍNH TÒNG", "nghe theo, tuân theo", "Động từ", ""],
+            ["听觉", "tīngjué", "THÍNH GIÁC", "thính giác", "Danh từ", ""],
+            ["听众", "tīngzhòng", "THÍNH CHÚNG", "thính giả, khán giả", "Danh từ", ""],
+            ["停顿", "tíngdùn", "ĐÌNH ĐỐN", "ngừng, ngập ngừng", "Động từ", ""],
+            ["停留", "tíngliú", "ĐÌNH LƯU", "dừng lại, lưu lại", "Động từ", ""],
+            ["庭园", "tíngyuán", "ĐÌNH VIÊN", "vườn, khu vườn", "Danh từ", ""],
+            ["庭院", "tíngyuàn", "ĐÌNH VIỆN", "sân vườn", "Danh từ", ""],
+            ["挺", "tǐng", "ĐĨNH", "ủng hộ, bênh vực (cách nói Đài Loan); ưỡn (ngực), vươn thẳng (lưng)", "Động từ / Phó từ", "Ở Đài: 我挺你 = Tôi ủng hộ bạn"],
+            ["通风", "tōngfēng", "THÔNG PHONG", "thoáng gió, thông gió", "Tính từ / Động từ", ""],
+            ["通俗", "tōngsú", "THÔNG TỤC", "thông tục, dễ hiểu, đại chúng", "Tính từ", ""],
+            ["通通", "tōngtōng", "THÔNG THÔNG", "tất cả, toàn bộ", "Phó từ", ""],
+            ["通往", "tōngwǎng", "THÔNG VÃNG", "dẫn đến, thông đến", "Động từ", ""],
+            ["通讯", "tōngxùn", "THÔNG TẤN", "thông tin liên lạc, viễn thông", "Danh từ", ""],
+            ["通用", "tōngyòng", "THÔNG DỤNG", "thông dụng, dùng chung", "Tính từ / Động từ", ""],
+            ["铜", "tóng", "ĐỒNG", "đồng (kim loại)", "Danh từ", ""],
+            ["同伴", "tóngbàn", "ĐỒNG BẠN", "bạn đồng hành", "Danh từ", ""],
+            ["同行", "tóngháng", "ĐỒNG HÀNG", "người cùng ngành, đồng nghiệp (cùng nghề)", "Danh từ", "Đọc tóngháng (khác tóngxíng = cùng đi)"],
+            ["同理", "tónglǐ", "ĐỒNG LÝ", "tương tự, cũng vậy; thấu cảm", "Liên từ / Động từ", "Đài Loan hay dùng 同理心 = lòng thấu cảm"],
+            ["同年", "tóngnián", "ĐỒNG NIÊN", "cùng năm; cùng tuổi", "Danh từ", ""],
+            ["同乡", "tóngxiāng", "ĐỒNG HƯƠNG", "đồng hương", "Danh từ", ""],
+            ["同行", "tóngxíng", "ĐỒNG HÀNH", "đi cùng, cùng đi", "Động từ", "Đọc tóngxíng (khác tóngháng = đồng nghiệp)"],
+            ["同性恋", "tóngxìngliàn", "ĐỒNG TÍNH LUYẾN", "đồng tính luyến ái", "Danh từ", ""],
+            ["同志", "tóngzhì", "ĐỒNG CHÍ", "người đồng tính; đồng chí", "Danh từ", "Ở Đài Loan 同志 nghĩa phổ biến nhất là cộng đồng LGBT"],
+            ["桶", "tǒng", "DŨNG", "thùng, xô", "Danh từ / Lượng từ", ""],
+            ["统计", "tǒngjì", "THỐNG KÊ", "thống kê", "Động từ / Danh từ", ""],
+            ["统治", "tǒngzhì", "THỐNG TRỊ", "thống trị, cai trị", "Động từ", ""],
+            ["桶子", "tǒngzi", "DŨNG TỬ", "cái thùng, cái xô", "Danh từ", ""],
+            ["痛恨", "tònghèn", "THỐNG HẬN", "căm ghét, căm hận", "Động từ", ""],
+            ["痛哭", "tòngkū", "THỐNG KHỐC", "khóc nức nở, khóc lóc thảm thiết", "Động từ", ""],
+            ["痛快", "tòngkuài", "THỐNG KHOÁI", "sảng khoái, đã; dứt khoát", "Tính từ", ""],
+            ["痛骂", "tòngmà", "THỐNG MẠ", "mắng chửi thậm tệ", "Động từ", ""],
+            ["偷看", "tōukàn", "THÂU KHÁN", "nhìn trộm", "Động từ", ""],
+            ["偷懒", "tōulǎn", "THÂU LÃN", "lười biếng, trốn việc", "Động từ", ""],
+            ["偷听", "tōutīng", "THÂU THÍNH", "nghe lén", "Động từ", ""],
+            ["偷偷", "tōutōu", "THÂU THÂU", "lén lút, lén", "Phó từ", ""],
+            ["头脑", "tóunǎo", "ĐẦU NÃO", "đầu óc", "Danh từ", ""],
+            ["头皮", "tóupí", "ĐẦU BÌ", "da đầu", "Danh từ", ""],
+            ["投票", "tóupiào", "ĐẦU PHIẾU", "bỏ phiếu", "Động từ", ""],
+            ["投手", "tóushǒu", "ĐẦU THỦ", "cầu thủ ném bóng (bóng chày)", "Danh từ", "Bóng chày là môn thể thao vua ở Đài Loan"],
+            ["头条", "tóutiáo", "ĐẦU ĐIỀU", "tin trang nhất, tin nổi bật", "Danh từ", ""],
+            ["投降", "tóuxiáng", "ĐẦU HÀNG", "đầu hàng", "Động từ", ""],
+            ["透", "tòu", "THẤU", "thấu, xuyên qua; (sau ĐT/TT) hoàn toàn, triệt để", "Động từ / Bổ ngữ", ""],
+            ["透过", "tòuguò", "THẤU QUÁ", "thông qua", "Giới từ", "Đài Loan dùng 透过 = thông qua (HSK dùng 通过)"],
+
+            // --- PAGE 9 ---
+            ["透露", "tòulù", "THẤU LỘ", "tiết lộ, để lộ", "Động từ", ""],
+            ["透明", "tòumíng", "THẤU MINH", "trong suốt; minh bạch", "Tính từ", ""],
+            ["涂", "tú", "ĐỒ", "bôi, quét, thoa", "Động từ", ""],
+            ["图案", "tú'àn", "ĐỒ ÁN", "hoa văn, họa tiết", "Danh từ", ""],
+            ["突出", "túchū", "ĐỘT XUẤT", "nổi bật, xuất sắc", "Tính từ / Động từ", ""],
+            ["突破", "túpò", "ĐỘT PHÁ", "đột phá, vượt qua", "Động từ / Danh từ", ""],
+            ["团结", "tuánjié", "ĐOÀN KẾT", "đoàn kết", "Động từ / Tính từ", ""],
+            ["团聚", "tuánjù", "ĐOÀN TỤ", "đoàn tụ, sum họp", "Động từ", ""],
+            ["团圆", "tuányuán", "ĐOÀN VIÊN", "đoàn viên, sum họp", "Động từ", ""],
+            ["推测", "tuīcè", "SUY TRẮC", "suy đoán, phỏng đoán", "Động từ", ""],
+            ["推出", "tuīchū", "THÔI XUẤT", "tung ra, cho ra mắt", "Động từ", ""],
+            ["推翻", "tuīfān", "THÔI PHIÊN", "lật đổ; bác bỏ", "Động từ", ""],
+            ["推广", "tuīguǎng", "THÔI QUẢNG", "phổ biến, quảng bá, mở rộng", "Động từ", ""],
+            ["推理", "tuīlǐ", "SUY LÝ", "suy luận", "Động từ / Danh từ", ""],
+            ["推销", "tuīxiāo", "THÔI TIÊU", "chào hàng, tiếp thị", "Động từ", ""],
+            ["退出", "tuìchū", "THOÁI XUẤT", "rút lui, rời khỏi", "Động từ", ""],
+            ["吞", "tūn", "THÔN", "nuốt", "Động từ", ""],
+            ["拖", "tuō", "THA", "kéo, lôi; kéo dài, trì hoãn", "Động từ", ""],
+            ["脱离", "tuōlí", "THOÁT LY", "thoát ly, thoát khỏi", "Động từ", ""],
+            ["拖延", "tuōyán", "THA DIÊN", "trì hoãn, kéo dài", "Động từ", ""],
+            ["外出", "wàichū", "NGOẠI XUẤT", "ra ngoài, đi vắng", "Động từ", ""],
+            ["外地", "wàidì", "NGOẠI ĐỊA", "nơi khác, địa phương khác", "Danh từ", ""],
+            ["外行", "wàiháng", "NGOẠI HÀNG", "ngoại đạo, không rành nghề", "Danh từ / Tính từ", ""],
+            ["外交", "wàijiāo", "NGOẠI GIAO", "ngoại giao", "Danh từ", ""],
+            ["外界", "wàijiè", "NGOẠI GIỚI", "bên ngoài, giới bên ngoài, dư luận", "Danh từ", ""],
+            ["外来", "wàilái", "NGOẠI LAI", "từ bên ngoài đến, ngoại lai, nước ngoài du nhập", "Tính từ", ""],
+            ["外貌", "wàimào", "NGOẠI MẠO", "dung mạo, vẻ bề ngoài", "Danh từ", ""],
+            ["外人", "wàirén", "NGOẠI NHÂN", "người ngoài", "Danh từ", ""],
+            ["外向", "wàixiàng", "NGOẠI HƯỚNG", "hướng ngoại, cởi mở", "Tính từ", ""],
+            ["外销", "wàixiāo", "NGOẠI TIÊU", "xuất khẩu (bán ra nước ngoài)", "Động từ / Danh từ", "Đài Loan hay dùng 外销 (HSK hay dùng 出口)"],
+            ["外型", "wàixíng", "NGOẠI HÌNH", "kiểu dáng, hình dáng bên ngoài (của sản phẩm, xe)", "Danh từ", "Thường chỉ kiểu dáng sản phẩm/máy móc"],
+            ["外形", "wàixíng", "NGOẠI HÌNH", "hình dạng bên ngoài (của người, vật)", "Danh từ", "Thường chỉ ngoại hình người/vật thể"],
+            ["外遇", "wàiyù", "NGOẠI NGỘ", "ngoại tình, quan hệ ngoài hôn nhân", "Danh từ / Động từ", "Đài Loan hay dùng 外遇 (HSK hay dùng 出轨)"],
+            ["外在", "wàizài", "NGOẠI TẠI", "bên ngoài, bề ngoài (đối lập với nội tại)", "Tính từ / Danh từ", ""],
+            ["弯", "wān", "LOAN", "cong, khom", "Tính từ / Động từ", ""],
+            ["弯曲", "wānqū", "LOAN KHÚC", "cong, quanh co, uốn lượn", "Tính từ", ""],
+            ["完蛋", "wándàn", "HOÀN ĐẢN", "toi rồi, tiêu đời, hỏng bét", "Động từ", ""],
+            ["玩乐", "wánlè", "NGOẠN LẠC", "vui chơi, ăn chơi", "Động từ", ""],
+            ["玩耍", "wánshuǎ", "NGOẠN XOA", "chơi đùa, nô đùa", "Động từ", ""],
+            ["晚辈", "wǎnbèi", "VÃN BỐI", "người bề dưới, hàng con cháu", "Danh từ", ""],
+            ["晚年", "wǎnnián", "VÃN NIÊN", "tuổi già, những năm cuối đời", "Danh từ", ""],
+            ["万分", "wànfēn", "VẠN PHÂN", "vô cùng, hết sức", "Phó từ", ""],
+            ["万事如意", "wànshìrúyì", "VẠN SỰ NHƯ Ý", "vạn sự như ý (lời chúc)", "Thành ngữ / Cụm", ""],
+            ["万一", "wànyī", "VẠN NHẤT", "lỡ như, nhỡ mà, vạn nhất", "Liên từ / Danh từ", ""],
+            ["王国", "wángguó", "VƯƠNG QUỐC", "vương quốc", "Danh từ", ""],
+            ["王子", "wángzi", "VƯƠNG TỬ", "hoàng tử", "Danh từ", ""],
+            ["往常", "wǎngcháng", "VÃNG THƯỜNG", "ngày thường, mọi khi, trước đây", "Danh từ", ""],
+            ["往后", "wǎnghòu", "VÃNG HẬU", "sau này, từ nay về sau", "Danh từ", ""],
+            ["往来", "wǎnglái", "VÃNG LAI", "qua lại, giao thiệp, đi lại", "Động từ", ""],
+            ["网络", "wǎngluò", "VÕNG LẠC", "mạng lưới", "Danh từ", "Đài dùng 网络 chỉ mạng lưới chung, 网路 chỉ Internet"],
+
+            // --- PAGE 10 ---
+            ["往事", "wǎngshì", "VÃNG SỰ", "chuyện cũ, chuyện đã qua", "Danh từ", ""],
+            ["威力", "wēilì", "UY LỰC", "uy lực, sức mạnh", "Danh từ", ""],
+            ["威胁", "wēixié", "UY HIẾP", "đe dọa, uy hiếp", "Động từ / Danh từ", ""],
+            ["围", "wéi", "VI", "vây quanh, bao quanh, quây", "Động từ", ""],
+            ["维持", "wéichí", "DUY TRÌ", "duy trì, giữ gìn", "Động từ", ""],
+            ["微风", "wéifēng", "VI PHONG", "gió nhẹ, làn gió", "Danh từ", ""],
+            ["维护", "wéihù", "DUY HỘ", "bảo vệ, giữ gìn", "Động từ", ""],
+            ["危急", "wéijí", "NGUY CẤP", "nguy cấp", "Tính từ", ""],
+            ["围巾", "wéijīn", "VI CÂN", "khăn quàng cổ", "Danh từ", ""],
+            ["微妙", "wéimiào", "VI DIỆU", "vi diệu, tế nhị, khó nói rõ", "Tính từ", ""],
+            ["围裙", "wéiqún", "VI QUẦN", "tạp dề", "Danh từ", ""],
+            ["围绕", "wéirào", "VI NHIỄU", "xoay quanh, bao quanh", "Động từ", ""],
+            ["唯一", "wéiyī", "DUY NHẤT", "duy nhất", "Tính từ", ""],
+            ["为止", "wéizhǐ", "VI CHỈ", "cho đến, tính đến (到...为止)", "Động từ", ""],
+            ["尾巴", "wěiba", "VĨ BA", "cái đuôi", "Danh từ", ""],
+            ["伟人", "wěirén", "VĨ NHÂN", "vĩ nhân", "Danh từ", ""],
+            ["委员", "wěiyuán", "ỦY VIÊN", "ủy viên", "Danh từ", ""],
+            ["未", "wèi", "VỊ", "chưa", "Phó từ", ""],
+            ["胃", "wèi", "VỊ", "dạ dày", "Danh từ", ""],
+            ["未必", "wèibì", "VỊ TẤT", "chưa chắc", "Phó từ", ""],
+            ["为何", "wèihé", "VỊ HÀ", "vì sao, tại sao", "Đại từ", ""],
+            ["未婚", "wèihūn", "VỊ HÔN", "chưa kết hôn, độc thân", "Tính từ", ""],
+            ["味精", "wèijīng", "VỊ TINH", "bột ngọt, mì chính", "Danh từ", ""],
+            ["味觉", "wèijué", "VỊ GIÁC", "vị giác", "Danh từ", ""],
+            ["胃口", "wèikǒu", "VỊ KHẨU", "khẩu vị, sự thèm ăn", "Danh từ", ""],
+            ["卫生", "wèishēng", "VỆ SINH", "vệ sinh, sạch sẽ", "Tính từ / Danh từ", ""],
+            ["温带", "wēndài", "ÔN ĐỚI", "ôn đới", "Danh từ", ""],
+            ["温和", "wēnhé", "ÔN HÒA", "ôn hòa, dịu dàng", "Tính từ", ""],
+            ["温柔", "wēnróu", "ÔN NHU", "dịu dàng, êm ái", "Tính từ", ""],
+            ["文明", "wénmíng", "VĂN MINH", "văn minh, lịch sự", "Tính từ / Danh từ", ""],
+            ["文凭", "wénpíng", "VĂN BẰNG", "văn bằng, bằng cấp", "Danh từ", ""],
+            ["文人", "wénrén", "VĂN NHÂN", "văn nhân, nhà văn", "Danh từ", ""],
+            ["吻", "wěn", "VẪN", "hôn", "Động từ / Danh từ", ""],
+            ["稳", "wěn", "ỔN", "vững, ổn định", "Tính từ", ""],
+            ["问候", "wènhòu", "VẤN HẬU", "hỏi thăm, gửi lời thăm hỏi", "Động từ", ""],
+            ["窝", "wō", "OA", "ổ, tổ, hang", "Danh từ", ""],
+            ["无", "wú", "VÔ", "không có", "Động từ", ""],
+            ["无法", "wúfǎ", "VÔ PHÁP", "không thể, không cách nào", "Phó từ", ""],
+            ["无关", "wúguān", "VÔ QUAN", "không liên quan", "Động từ", ""],
+            ["无论如何", "wúlùnrúhé", "VÔ LUẬN NHƯ HÀ", "dù thế nào đi nữa, bằng mọi giá", "Liên từ / Cụm", ""],
+            ["无情", "wúqíng", "VÔ TÌNH", "vô tình, nhẫn tâm", "Tính từ", ""],
+            ["无穷", "wúqióng", "VÔ CÙNG", "vô cùng, vô tận", "Tính từ", ""],
+            ["无趣", "wúqù", "VÔ THÚ", "nhạt nhẽo, chán, vô vị", "Tính từ", "Đài Loan rất hay nói 无趣 thay cho 无聊"],
+            ["无数", "wúshù", "VÔ SỐ", "vô số", "Tính từ", ""],
+            ["无所谓", "wúsuǒwèi", "VÔ SỞ VỊ", "không sao, không quan trọng, thế nào cũng được", "Động từ / Tính từ", ""],
+            ["无限", "wúxiàn", "VÔ HẠN", "vô hạn", "Tính từ", ""],
+            ["无形", "wúxíng", "VÔ HÌNH", "vô hình", "Tính từ", ""],
+            ["无形中", "wúxíngzhōng", "VÔ HÌNH TRUNG", "vô hình trung, lúc nào không hay", "Phó từ", ""],
+            ["无疑", "wúyí", "VÔ NGHI", "chắc chắn, không còn nghi ngờ gì", "Phó từ", ""],
+            ["无意", "wúyì", "VÔ Ý", "vô ý, không cố ý", "Phó từ", ""],
+
+            // --- PAGE 11 ---
+            ["无知", "wúzhī", "VÔ TRI", "vô tri, thiếu hiểu biết", "Tính từ", ""],
+            ["无助", "wúzhù", "VÔ TRỢ", "bất lực, không ai giúp đỡ", "Tính từ", ""],
+            ["舞蹈", "wǔdǎo", "VŨ ĐẠO", "múa, vũ đạo", "Danh từ", ""],
+            ["武功", "wǔgōng", "VÕ CÔNG", "võ công, võ thuật", "Danh từ", ""],
+            ["五花八门", "wǔhuābāmén", "NGŨ HOA BÁT MÔN", "muôn hình muôn vẻ, đủ loại", "Thành ngữ / Cụm", ""],
+            ["武器", "wǔqì", "VŨ KHÍ", "vũ khí", "Danh từ", ""],
+            ["舞台剧", "wǔtáijù", "VŨ ĐÀI KỊCH", "kịch sân khấu", "Danh từ", "Đài Loan hay dùng 舞台剧 (HSK hay dùng 话剧)"],
+            ["五颜六色", "wǔyánliùsè", "NGŨ NHAN LỤC SẮC", "sặc sỡ, đủ màu sắc", "Thành ngữ / Cụm", ""],
+            ["午夜", "wǔyè", "NGỌ DẠ", "nửa đêm", "Danh từ", ""],
+            ["勿", "wù", "VẬT", "chớ, đừng (văn viết)", "Phó từ", ""],
+            ["雾", "wù", "VỤ", "sương mù", "Danh từ", ""],
+            ["误会", "wùhuì", "NGỘ HỘI", "hiểu lầm", "Động từ / Danh từ", ""],
+            ["物价", "wùjià", "VẬT GIÁ", "vật giá, giá cả", "Danh từ", ""],
+            ["误解", "wùjiě", "NGỘ GIẢI", "hiểu sai, hiểu lầm", "Động từ / Danh từ", ""],
+            ["物理", "wùlǐ", "VẬT LÝ", "vật lý", "Danh từ", ""],
+            ["物体", "wùtǐ", "VẬT THỂ", "vật thể", "Danh từ", ""],
+            ["物质", "wùzhí", "VẬT CHẤT", "vật chất", "Danh từ", "Đài đọc wùzhí (thanh 2), HSK đọc wùzhì (thanh 4)"],
+            ["溪", "xī", "KHÊ", "suối, khe", "Danh từ", ""],
+            ["携带", "xīdài", "HUỀ ĐỚI", "mang theo", "Động từ", "Đài đọc xīdài, HSK đọc xiédài"],
+            ["吸毒", "xīdú", "HẤP ĐỘC", "hút chích, dùng ma túy", "Động từ", ""],
+            ["膝盖", "xīgài", "TẤT CÁI", "đầu gối", "Danh từ", ""],
+            ["西洋", "xīyáng", "TÂY DƯƠNG", "phương Tây, Tây phương", "Danh từ", "Đài Loan hay dùng 西洋 (vd: 西洋音乐 = nhạc Âu Mỹ)"],
+            ["西医", "xīyī", "TÂY Y", "Tây y, bác sĩ Tây y", "Danh từ", ""],
+            ["媳妇", "xífù", "TỨC PHỤ", "con dâu", "Danh từ", ""],
+            ["习俗", "xísú", "TẬP TỤC", "phong tục, tập tục", "Danh từ", ""],
+            ["喜好", "xǐhào", "HỈ HIẾU", "ưa thích, yêu thích", "Động từ / Danh từ", ""],
+            ["喜剧", "xǐjù", "HỈ KỊCH", "hài kịch", "Danh từ", "Thanh 3 (xǐjù) - khác 戏剧 (xìjù)"],
+            ["喜悦", "xǐyuè", "HỈ DUYỆT", "vui mừng, hân hoan", "Tính từ / Danh từ", ""],
+            ["戏剧", "xìjù", "HÍ KỊCH", "kịch, nghệ thuật sân khấu", "Danh từ", "Thanh 4 (xìjù) - khác 喜剧 (xǐjù)"],
+            ["细菌", "xìjùn", "TẾ KHUẨN", "vi khuẩn", "Danh từ", ""],
+            ["系统", "xìtǒng", "HỆ THỐNG", "hệ thống", "Danh từ", ""],
+            ["细心", "xìxīn", "TẾ TÂM", "cẩn thận, tỉ mỉ, chu đáo", "Tính từ", ""],
+            ["夕阳", "xìyáng", "TỊCH DƯƠNG", "hoàng hôn, ánh tà dương", "Danh từ", ""],
+            ["细雨", "xìyǔ", "TẾ VŨ", "mưa phùn, mưa bụi", "Danh từ", ""],
+            ["戏院", "xìyuàn", "HÍ VIỆN", "rạp hát, nhà hát", "Danh từ", "Ở Đài 电影院 / 戏院 đều chỉ rạp chiếu phim"],
+            ["瞎子", "xiāzi", "HẠT TỬ", "người mù", "Danh từ", ""],
+            ["下巴", "xiàba", "HẠ BA", "cằm", "Danh từ", ""],
+            ["下场", "xiàchǎng", "HẠ TRƯỜNG", "kết cục (thường là xấu)", "Danh từ", ""],
+            ["下跌", "xiàdié", "HẠ ĐIỆT", "giảm, hạ (giá cả, chỉ số)", "Động từ", ""],
+            ["下降", "xiàjiàng", "HẠ GIÁNG", "giảm xuống, hạ xuống", "Động từ", ""],
+            ["下列", "xiàliè", "HẠ LIỆT", "sau đây, dưới đây (liệt kê)", "Tính từ", ""],
+            ["夏令营", "xiàlìngyíng", "HẠ LỆNH DOANH", "trại hè", "Danh từ", ""],
+            ["吓人", "xiàrén", "HÁCH NHÂN", "đáng sợ, dọa người", "Tính từ", ""],
+            ["下台", "xiàtái", "HẠ ĐÀI", "từ chức, mất chức, rời vị trí", "Động từ", ""],
+            ["先后", "xiānhòu", "TIÊN HẬU", "lần lượt, trước sau", "Phó từ", ""],
+            ["鲜花", "xiānhuā", "TIÊN HOA", "hoa tươi", "Danh từ", ""],
+            ["先进", "xiānjìn", "TIÊN TIẾN", "tiên tiến", "Tính từ", ""],
+            ["鲜明", "xiānmíng", "TIÊN MINH", "rõ nét, sắc nét, rõ ràng", "Tính từ", ""],
+            ["先前", "xiānqián", "TIÊN TIỀN", "trước đây, lúc trước", "Danh từ / Phó từ", ""],
+            ["先天", "xiāntiān", "TIÊN THIÊN", "bẩm sinh", "Tính từ / Danh từ", ""],
+
+            // --- PAGE 12 ---
+            ["嫌", "xián", "HIỀM", "chê, ghét bỏ", "Động từ", ""],
+            ["闲", "xián", "NHÀN", "rảnh, rảnh rỗi", "Tính từ", ""],
+            ["闲逛", "xiánguàng", "NHÀN CUỐNG", "đi dạo, lang thang", "Động từ", ""],
+            ["闲聊", "xiánliáo", "NHÀN LIÊU", "tán gẫu, nói chuyện phiếm", "Động từ", ""],
+            ["闲谈", "xiántán", "NHÀN ĐÀM", "chuyện trò, nói chuyện phiếm", "Động từ", ""],
+            ["显得", "xiǎnde", "HIỂN ĐẮC", "trông có vẻ, tỏ ra", "Động từ", ""],
+            ["显然", "xiǎnrán", "HIỂN NHIÊN", "rõ ràng, hiển nhiên", "Tính từ / Phó từ", ""],
+            ["显示", "xiǎnshì", "HIỂN THỊ", "hiển thị, cho thấy", "Động từ", ""],
+            ["显现", "xiǎnxiàn", "HIỂN HIỆN", "hiện ra, lộ ra", "Động từ", ""],
+            ["显著", "xiǎnzhù", "HIỂN TRỨ", "rõ rệt, nổi bật", "Tính từ", ""],
+            ["县", "xiàn", "HUYỆN", "huyện", "Danh từ", ""],
+            ["现成", "xiànchéng", "HIỆN THÀNH", "có sẵn, làm sẵn", "Tính từ", ""],
+            ["现代化", "xiàndàihuà", "HIỆN ĐẠI HÓA", "hiện đại hóa", "Động từ / Danh từ", ""],
+            ["现今", "xiànjīn", "HIỆN KIM", "ngày nay, hiện nay", "Danh từ", ""],
+            ["陷阱", "xiànjǐng", "HÃM TỈNH", "bẫy, cạm bẫy", "Danh từ", ""],
+            ["限量", "xiànliàng", "HẠN LƯỢNG", "giới hạn số lượng (hàng giới hạn)", "Tính từ / Động từ", ""],
+            ["羡慕", "xiànmù", "TIỆN MỘ", "ngưỡng mộ, ghen tị (theo nghĩa thèm muốn)", "Động từ", ""],
+            ["线条", "xiàntiáo", "TUYẾN ĐIỀU", "đường nét", "Danh từ", ""],
+            ["乡", "xiāng", "HƯƠNG", "làng, xã, quê", "Danh từ", ""],
+            ["相爱", "xiāng'ài", "TƯƠNG ÁI", "yêu nhau", "Động từ", ""],
+            ["相比", "xiāngbǐ", "TƯƠNG TỈ", "so với, so sánh", "Động từ", ""],
+            ["香肠", "xiāngcháng", "HƯƠNG TRÀNG", "lạp xưởng, xúc xích", "Danh từ", ""],
+            ["相对", "xiāngduì", "TƯƠNG ĐỐI", "tương đối", "Tính từ / Phó từ", ""],
+            ["相互", "xiānghù", "TƯƠNG HỖ", "lẫn nhau, qua lại", "Phó từ", ""],
+            ["相近", "xiāngjìn", "TƯƠNG CẬN", "gần giống, tương tự", "Tính từ", ""],
+            ["香气", "xiāngqì", "HƯƠNG KHÍ", "hương thơm, mùi thơm", "Danh từ", ""],
+            ["乡亲", "xiāngqīn", "HƯƠNG THÂN", "bà con đồng hương", "Danh từ", ""],
+            ["相似", "xiāngsì", "TƯƠNG TỰ", "giống nhau, tương tự", "Tính từ", ""],
+            ["相遇", "xiāngyù", "TƯƠNG NGỘ", "gặp nhau, tình cờ gặp", "Động từ", ""],
+            ["想必", "xiǎngbì", "TƯỞNG TẤT", "chắc hẳn, hẳn là", "Phó từ", ""],
+            ["项", "xiàng", "HẠNG", "hạng, mục, điều (lượng từ cho hạng mục, công việc)", "Lượng từ", ""],
+            ["向来", "xiànglái", "HƯỚNG LAI", "từ trước đến nay, xưa nay", "Phó từ", ""],
+            ["项链", "xiàngliàn", "HẠNG LUYỆN", "dây chuyền (vòng cổ)", "Danh từ", ""],
+            ["项目", "xiàngmù", "HẠNG MỤC", "hạng mục, dự án", "Danh từ", ""],
+            ["相亲", "xiàngqīn", "TƯỚNG THÂN", "đi xem mắt", "Động từ", ""],
+            ["消除", "xiāochú", "TIÊU TRỪ", "loại bỏ, xóa bỏ", "Động từ", ""],
+            ["消毒", "xiāodú", "TIÊU ĐỘC", "khử trùng, tiêu độc", "Động từ", ""],
+            ["消费", "xiāofèi", "TIÊU PHÍ", "tiêu dùng, tiêu xài", "Động từ / Danh từ", ""],
+            ["消费者", "xiāofèizhě", "TIÊU PHÍ GIẢ", "người tiêu dùng", "Danh từ", ""],
+            ["消化", "xiāohuà", "TIÊU HÓA", "tiêu hóa", "Động từ", ""],
+            ["消极", "xiāojí", "TIÊU CỰC", "tiêu cực", "Tính từ", ""],
+            ["销路", "xiāolù", "TIÊU LỘ", "đầu ra (thị trường tiêu thụ)", "Danh từ", ""],
+            ["消灭", "xiāomiè", "TIÊU DIỆT", "tiêu diệt", "Động từ", ""],
+            ["销售", "xiāoshòu", "TIÊU THỤ", "bán ra, tiêu thụ", "Động từ", ""],
+            ["小便", "xiǎobiàn", "TIỂU TIỆN", "đi tiểu", "Động từ / Danh từ", ""],
+            ["小伙子", "xiǎohuǒzi", "TIỂU HỎA TỬ", "chàng trai trẻ, cậu thanh niên", "Danh từ", ""],
+            ["小看", "xiǎokàn", "TIỂU KHÁN", "coi thường, xem nhẹ", "Động từ", ""],
+            ["小子", "xiǎozi", "TIỂU TỬ", "thằng nhóc, tiểu tử", "Danh từ", ""],
+            ["小组", "xiǎozǔ", "TIỂU TỔ", "nhóm, tổ", "Danh từ", ""],
+            ["孝顺", "xiàoshùn", "HIẾU THUẬN", "hiếu thảo", "Tính từ / Động từ", ""],
+
+            // --- PAGE 13 ---
+            ["笑嘻嘻", "xiàoxīxī", "TIẾU HI HI", "cười hì hì, tươi cười", "Tính từ", ""],
+            ["效应", "xiàoyìng", "HIỆU ỨNG", "hiệu ứng", "Danh từ", ""],
+            ["校友", "xiàoyǒu", "HIỆU HỮU", "bạn cùng trường, cựu học sinh", "Danh từ", ""],
+            ["斜", "xié", "TÀ", "nghiêng, xiên", "Tính từ", ""],
+            ["协办", "xiébàn", "HIỆP BIỆN", "đồng tổ chức, phối hợp tổ chức", "Động từ", ""],
+            ["协会", "xiéhuì", "HIỆP HỘI", "hiệp hội", "Danh từ", ""],
+            ["血管", "xiěguǎn", "HUYẾT QUẢN", "mạch máu", "Danh từ", "Đài đọc xiěguǎn (âm đọc nói), HSK đọc xuèguǎn"],
+            ["血压", "xiěyā", "HUYẾT ÁP", "huyết áp", "Danh từ", "Đài đọc xiěyā, HSK đọc xuèyā"],
+            ["血液", "xiěyè", "HUYẾT DỊCH", "máu, huyết dịch", "Danh từ", "Đài đọc xiěyè, HSK đọc xuèyè"],
+            ["心爱", "xīn'ài", "TÂM ÁI", "yêu quý, thương yêu nhất", "Tính từ", ""],
+            ["心得", "xīndé", "TÂM ĐẮC", "cảm nhận, điều tâm đắc, kinh nghiệm rút ra", "Danh từ", "Đài Loan: 写心得 = viết cảm nhận/bài thu hoạch"],
+            ["心动", "xīndòng", "TÂM ĐỘNG", "rung động, động lòng", "Động từ", ""],
+            ["新进", "xīnjìn", "TÂN TIẾN", "mới vào (nhân viên mới, sản phẩm mới nhập)", "Tính từ", "Đài Loan hay dùng 新进人员 (nhân viên mới)"],
+            ["心理", "xīnlǐ", "TÂM LÝ", "tâm lý", "Danh từ", ""],
+            ["心力", "xīnlì", "TÂM LỰC", "tâm sức, sức lực tinh thần", "Danh từ", ""],
+            ["心目中", "xīnmùzhōng", "TÂM MỤC TRUNG", "trong lòng, trong mắt (ai đó)", "Danh từ", ""],
+            ["新奇", "xīnqí", "TÂN KỲ", "mới lạ", "Tính từ", ""],
+            ["心事", "xīnshì", "TÂM SỰ", "nỗi lòng, tâm sự, điều bận tâm", "Danh từ", ""],
+            ["心思", "xīnsī", "TÂM TƯ", "tâm tư, suy nghĩ, tâm trí", "Danh từ", ""],
+            ["心痛", "xīntòng", "TÂM THỐNG", "đau lòng, xót xa", "Tính từ / Động từ", ""],
+            ["心意", "xīnyì", "TÂM Ý", "tấm lòng, tâm ý", "Danh từ", ""],
+            ["心脏", "xīnzàng", "TÂM TẠNG", "tim, trái tim (cơ quan)", "Danh từ", ""],
+            ["薪资", "xīnzī", "TÂN TƯ", "tiền lương, mức lương", "Danh từ", "Đài Loan dùng 薪资 / 薪水 (HSK hay dùng 工资)"],
+            ["信号", "xìnhào", "TÍN HIỆU", "tín hiệu", "Danh từ", ""],
+            ["信赖", "xìnlài", "TÍN LẠI", "tin cậy, tín nhiệm", "Động từ", ""],
+            ["信徒", "xìntú", "TÍN ĐỒ", "tín đồ", "Danh từ", ""],
+            ["信仰", "xìnyǎng", "TÍN NGƯỠNG", "tín ngưỡng", "Danh từ / Động từ", ""],
+            ["信用", "xìnyòng", "TÍN DỤNG", "uy tín, tín dụng", "Danh từ", ""],
+            ["兴建", "xīngjiàn", "HƯNG KIẾN", "xây dựng (công trình)", "Động từ", ""],
+            ["兴起", "xīngqǐ", "HƯNG KHỞI", "dấy lên, nổi lên, thịnh hành", "Động từ", ""],
+            ["行程", "xíngchéng", "HÀNH TRÌNH", "lịch trình, hành trình", "Danh từ", ""],
+            ["行动", "xíngdòng", "HÀNH ĐỘNG", "hành động", "Động từ / Danh từ", ""],
+            ["形式", "xíngshì", "HÌNH THỨC", "hình thức", "Danh từ", ""],
+            ["行事历", "xíngshìlì", "HÀNH SỰ LỊCH", "lịch công việc, sổ lịch hẹn", "Danh từ", "Từ chuẩn Đài Loan (HSK: 日程表)"],
+            ["行为", "xíngwéi", "HÀNH VI", "hành vi", "Danh từ", ""],
+            ["形象", "xíngxiàng", "HÌNH TƯỢNG", "hình tượng, hình ảnh", "Danh từ", ""],
+            ["行销", "xíngxiāo", "HÀNH TIÊU", "tiếp thị, marketing", "Danh từ / Động từ", "Khác HSK: Đài dùng 行销 (HSK dùng 营销)"],
+            ["行政", "xíngzhèng", "HÀNH CHÍNH", "hành chính", "Danh từ / Tính từ", ""],
+            ["行走", "xíngzǒu", "HÀNH TẨU", "đi bộ, đi lại", "Động từ", ""],
+            ["性感", "xìnggǎn", "TÍNH CẢM", "gợi cảm, quyến rũ", "Tính từ", ""],
+            ["性命", "xìngmìng", "TÍNH MỆNH", "tính mạng", "Danh từ", ""],
+            ["性质", "xìngzhí", "TÍNH CHẤT", "tính chất", "Danh từ", "Đài đọc xìngzhí (thanh 2), HSK đọc xìngzhì (thanh 4)"],
+            ["胸", "xiōng", "HUNG", "ngực", "Danh từ", ""],
+            ["凶手", "xiōngshǒu", "HUNG THỦ", "hung thủ, kẻ giết người", "Danh từ", ""],
+            ["猫熊", "māoxióng", "MIÊU HÙNG", "gấu trúc", "Danh từ", "Khác HSK: Đài Loan gọi là 猫熊, Đại Lục gọi 熊猫"],
+            ["修改", "xiūgǎi", "TU CẢI", "sửa đổi, chỉnh sửa", "Động từ", ""],
+            ["休假", "xiūjià", "HƯU GIÁ", "nghỉ phép", "Động từ", ""],
+            ["修正", "xiūzhèng", "TU CHÍNH", "sửa chữa, đính chính, điều chỉnh", "Động từ", ""],
+            ["袖子", "xiùzi", "TỤ TỬ", "tay áo", "Danh từ", ""],
+            ["嘘", "xū", "HƯ", "suỵt (ra hiệu im lặng)", "Thán từ / Động từ", ""],
+
+            // --- PAGE 14 ---
+            ["需求", "xūqiú", "NHU CẦU", "nhu cầu", "Danh từ", ""],
+            ["许愿", "xǔyuàn", "HỨA NGUYỆN", "ước, cầu nguyện, khấn", "Động từ", ""],
+            ["酗酒", "xùjiǔ", "HÚNG TỬU", "nghiện rượu, uống rượu quá độ", "Động từ", ""],
+            ["宣传", "xuānchuán", "TUYÊN TRUYỀN", "tuyên truyền, quảng bá", "Động từ", ""],
+            ["旋转", "xuánzhuǎn", "TOÀN CHUYỂN", "xoay tròn, quay", "Động từ", ""],
+            ["选举", "xuǎnjǔ", "TUYỂN CỬ", "cuộc bầu cử, tuyển cử", "Động từ / Danh từ", ""],
+            ["选举权", "xuǎnjǔquán", "TUYỂN CỬ QUYỀN", "quyền bầu cử", "Danh từ", ""],
+            ["选民", "xuǎnmín", "TUYỂN DÂN", "cử tri", "Danh từ", ""],
+            ["选票", "xuǎnpiào", "TUYỂN PHIẾU", "phiếu bầu", "Danh từ", ""],
+            ["选手", "xuǎnshǒu", "TUYỂN THỦ", "tuyển thủ, vận động viên", "Danh từ", ""],
+            ["选用", "xuǎnyòng", "TUYỂN DỤNG", "chọn dùng", "Động từ", ""],
+            ["靴子", "xuēzi", "NGOA TỬ", "giày ống, ủng, bốt", "Danh từ", ""],
+            ["学科", "xuékē", "HỌC KHOA", "môn học, ngành học", "Danh từ", ""],
+            ["学历", "xuélì", "HỌC LỊCH", "trình độ học vấn, học lực", "Danh từ", ""],
+            ["学派", "xuépài", "HỌC PHÁI", "trường phái (học thuật)", "Danh từ", ""],
+            ["学士", "xuéshì", "HỌC SĨ", "cử nhân", "Danh từ", ""],
+            ["学术", "xuéshù", "HỌC THUẬT", "học thuật", "Danh từ", ""],
+            ["学业", "xuéyè", "HỌC NGHIỆP", "việc học, học tập", "Danh từ", ""],
+            ["循环", "xúnhuán", "TUẦN HOÀN", "tuần hoàn, xoay vòng", "Động từ / Danh từ", ""],
+            ["寻求", "xúnqiú", "TẦM CẦU", "tìm kiếm, tìm (sự giúp đỡ, giải pháp)", "Động từ", ""],
+            ["询问", "xúnwèn", "TUÂN VẤN", "hỏi, hỏi thăm, tra hỏi", "Động từ", ""],
+            ["寻找", "xúnzhǎo", "TẦM TRẢO", "tìm, tìm kiếm", "Động từ", ""],
+            ["讯号", "xùnhào", "TẤN HIỆU", "tín hiệu (sóng, điện thoại)", "Danh từ", "Đài dùng 讯号 (HSK hay dùng 信号)"],
+            ["讯息", "xùnxí", "TẤN TỨC", "tin tức, tin nhắn, thông tin", "Danh từ", "Khác HSK: Đài dùng 讯息 (xùnxí), HSK dùng 信息 (xìnxī)"],
+            ["押金", "yājīn", "ÁP KIM", "tiền đặt cọc", "Danh từ", ""],
+            ["压迫", "yāpò", "ÁP BÁCH", "áp bức, đè nén", "Động từ", ""],
+            ["压岁钱", "yāsuìqián", "ÁP TUẾ TIỀN", "tiền lì xì (ngày Tết)", "Danh từ", ""],
+            ["牙科", "yákē", "NHA KHOA", "nha khoa", "Danh từ", ""],
+            ["亚军", "yàjūn", "Á QUÂN", "á quân, giải nhì", "Danh từ", ""],
+            ["讶异", "yàyì", "NHẠ DỊ", "ngạc nhiên, kinh ngạc", "Tính từ / Động từ", "Đài Loan hay dùng 讶异 (HSK hay dùng 惊讶)"],
+            ["沿", "yán", "DUYÊN", "dọc theo, men theo", "Giới từ", ""],
+            ["延长", "yáncháng", "DIÊN TRƯỜNG", "kéo dài", "Động từ", ""],
+            ["研发", "yánfā", "NGHIÊN PHÁT", "nghiên cứu phát triển", "Động từ", ""],
+            ["延后", "yánhòu", "DIÊN HẬU", "hoãn lại, lùi lại", "Động từ", "Đài Loan hay dùng 延后 (HSK hay dùng 推迟)"],
+            ["严厉", "yánlì", "NGHIÊM LỆ", "nghiêm khắc, nghiêm nghị", "Tính từ", ""],
+            ["言论", "yánlùn", "NGÔN LUẬN", "ngôn luận", "Danh từ", ""],
+            ["炎热", "yánrè", "VIÊM NHIỆT", "nóng bức, oi bức", "Tính từ", ""],
+            ["严肃", "yánsù", "NGHIÊM TÚC", "nghiêm túc, nghiêm trang", "Tính từ", ""],
+            ["言行", "yánxìng", "NGÔN HẠNH", "lời nói và việc làm", "Danh từ", ""],
+            ["延续", "yánxù", "DIÊN TỤC", "tiếp tục, kéo dài, nối tiếp", "Động từ", ""],
+            ["演变", "yǎnbiàn", "DIỄN BIẾN", "diễn biến, biến đổi dần", "Động từ", ""],
+            ["演唱", "yǎnchàng", "DIỄN XƯỚNG", "biểu diễn ca hát, hát", "Động từ", ""],
+            ["演技", "yǎnjì", "DIỄN KỸ", "kỹ năng diễn xuất", "Danh từ", ""],
+            ["眼神", "yǎnshén", "NHÃN THẦN", "ánh mắt", "Danh từ", ""],
+            ["演说", "yǎnshuō", "DIỄN THUYẾT", "diễn thuyết, phát biểu", "Động từ / Danh từ", ""],
+            ["演戏", "yǎnxì", "DIỄN HÍ", "đóng kịch, diễn xuất", "Động từ", ""],
+            ["演奏", "yǎnzòu", "DIỄN TẤU", "diễn tấu, biểu diễn (nhạc cụ)", "Động từ", ""],
+            ["厌恶", "yànwù", "YẾM Ố", "chán ghét, ghê tởm", "Động từ", ""],
+            ["洋装", "yángzhuāng", "DƯƠNG TRANG", "váy đầm (liền thân)", "Danh từ", "Khác HSK: Ở Đài 洋装 là váy đầm (HSK: 连衣裙)"],
+            ["痒", "yǎng", "DƯỠNG", "ngứa", "Tính từ", ""],
+
+            // --- PAGE 15 ---
+            ["养成", "yǎngchéng", "DƯỠNG THÀNH", "hình thành, tập thành (thói quen)", "Động từ", ""],
+            ["养分", "yǎngfèn", "DƯỠNG PHÂN", "chất dinh dưỡng", "Danh từ", ""],
+            ["养家", "yǎngjiā", "DƯỠNG GIA", "nuôi gia đình", "Động từ", ""],
+            ["养老", "yǎnglǎo", "DƯỠNG LÃO", "dưỡng già", "Động từ", ""],
+            ["养生", "yǎngshēng", "DƯỠNG SINH", "dưỡng sinh, giữ gìn sức khỏe", "Động từ / Tính từ", ""],
+            ["遥远", "yáoyuǎn", "DAO VIỄN", "xa xôi", "Tính từ", ""],
+            ["要好", "yàohǎo", "YẾU HẢO", "thân thiết, thân nhau", "Tính từ", ""],
+            ["要素", "yàosù", "YẾU TỐ", "yếu tố", "Danh từ", ""],
+            ["药丸", "yàowán", "DƯỢC HOÀN", "viên thuốc", "Danh từ", ""],
+            ["样式", "yàngshì", "DẠNG THỨC", "kiểu dáng, mẫu mã", "Danh từ", ""],
+            ["眼看", "yǎnkàn", "NHÃN KHÁN", "thấy rõ, sắp sửa, trơ mắt nhìn", "Phó từ / Động từ", ""],
+            ["哟", "yāo", "YÊU", "ôi, ối (thán từ tỏ sự ngạc nhiên)", "Thán từ", ""],
+            ["摇晃", "yáohuàng", "DAO HOẢNG", "lắc lư, chao đảo", "Động từ", ""],
+            ["摇头", "yáotóu", "DAO ĐẦU", "lắc đầu", "Động từ", ""],
+            ["要命", "yàomìng", "YẾU MỆNH", "chết mất, kinh khủng (chỉ mức độ cao)", "Bổ ngữ / Tính từ", ""],
+            ["衣橱", "yīchú", "Y TRÙ", "tủ quần áo", "Danh từ", ""],
+            ["依旧", "yījiù", "Y CỰU", "vẫn, vẫn như cũ", "Phó từ", ""],
+            ["野心", "yěxīn", "DÃ TÂM", "dã tâm, tham vọng", "Danh từ", ""],
+            ["夜间", "yèjiān", "DẠ GIAN", "ban đêm, buổi tối", "Danh từ", ""],
+            ["夜景", "yèjǐng", "DẠ CẢNH", "cảnh đêm", "Danh từ", ""],
+            ["医疗", "yīliáo", "Y LIỆU", "y tế, chữa bệnh", "Danh từ", ""],
+            ["医药", "yīyào", "Y DƯỢC", "y dược", "Danh từ", ""],
+            ["依据", "yījù", "Y CỨ", "căn cứ, cơ sở", "Giới từ / Danh từ", ""],
+            ["依靠", "yīkào", "Y KHÁO", "dựa vào, nương tựa", "Động từ", ""],
+            ["依赖", "yīlài", "Ỷ LẠI", "ỷ lại, lệ thuộc", "Động từ", ""],
+            ["遗产", "yíchǎn", "DI SẢN", "di sản, tài sản thừa kế", "Danh từ", ""],
+            ["遗传", "yíchuán", "DI TRUYỀN", "di truyền", "Động từ / Danh từ", ""],
+            ["依照", "yīzhào", "Y CHIẾU", "theo, dựa theo", "Giới từ", ""],
+            ["医治", "yīzhì", "Y TRỊ", "chữa trị, điều trị", "Động từ", ""],
+            ["咦", "yí", "DI", "ơ, ủa (tỏ ý ngạc nhiên)", "Thán từ", ""],
+            ["仪器", "yíqì", "NGHI KHÍ", "máy móc, dụng cụ (đo lường, khoa học)", "Danh từ", ""],
+            ["遗忘", "yíwàng", "DI VONG", "quên lãng, lãng quên", "Động từ", ""],
+            ["一旦", "yídàn", "NHẤT ĐÁN", "một khi", "Liên từ / Phó từ", ""],
+            ["遗憾", "yíhàn", "DI HÁM", "đáng tiếc, tiếc nuối", "Tính từ / Danh từ", ""],
+            ["疑问", "yíwèn", "NGHI VẤN", "câu hỏi, thắc mắc, nghi vấn", "Danh từ", ""],
+            ["一致", "yízhì", "NHẤT TRÍ", "nhất trí, thống nhất", "Tính từ / Phó từ", ""],
+            ["以", "yǐ", "DĨ", "lấy, bằng, dùng", "Giới từ", ""],
+            ["已婚", "yǐhūn", "DĨ HÔN", "đã kết hôn", "Tính từ", ""],
+            ["以及", "yǐjí", "DĨ CẬP", "và, cùng với", "Liên từ", ""],
+            ["以免", "yǐmiǎn", "DĨ MIỄN", "để tránh, kẻo", "Liên từ", ""],
+            ["以往", "yǐwǎng", "DĨ VÃNG", "trước đây, ngày trước", "Danh từ", ""],
+            ["一般而言", "yìbān'éryán", "NHẤT BAN NHI NGÔN", "nói chung, nhìn chung", "Thành ngữ / Cụm", ""],
+            ["异常", "yìcháng", "DỊ THƯỜNG", "bất thường, khác thường", "Tính từ / Phó từ", ""],
+            ["益处", "yìchù", "ÍCH XỨ", "lợi ích, điều có lợi", "Danh từ", ""],
+            ["一干二净", "yìgān'èrjìng", "NHẤT CAN NHỊ TỊNH", "sạch sành sanh, sạch trơn", "Thành ngữ / Cụm", ""],
+            ["义工", "yìgōng", "NGHĨA CÔNG", "tình nguyện viên", "Danh từ", "Đài Loan dùng 义工 / 志工 (HSK dùng 志愿者)"],
+            ["一口气", "yìkǒuqì", "NHẤT KHẨU KHÍ", "một mạch, một hơi", "Phó từ / Cụm", ""],
+            ["一连", "yìlián", "NHẤT LIÊN", "liền, liên tục", "Phó từ", ""],
+            ["一连串", "yìliánchuàn", "NHẤT LIÊN XUYẾN", "một loạt, hàng loạt", "Tính từ / Cụm", ""],
+            ["一流", "yìliú", "NHẤT LƯU", "hạng nhất, hàng đầu", "Tính từ", ""],
+
+            // --- PAGE 16 ---
+            ["一模一样", "yìmóyíyàng", "NHẤT MÔ NHẤT DẠNG", "giống hệt nhau", "Thành ngữ / Cụm", ""],
+            ["一清二楚", "yìqīng'èrchǔ", "NHẤT THANH NHỊ SỞ", "rõ mồn một, rõ ràng rành mạch", "Thành ngữ / Cụm", ""],
+            ["艺人", "yìrén", "NGHỆ NHÂN", "nghệ sĩ, người nổi tiếng trong giới giải trí", "Danh từ", "Đài Loan: 艺人 = nghệ sĩ giải trí/showbiz (HSK: 明星)"],
+            ["意识", "yìshì", "Ý THỨC", "ý thức", "Danh từ / Động từ", ""],
+            ["义务", "yìwù", "NGHĨA VỤ", "nghĩa vụ", "Danh từ", ""],
+            ["意义", "yìyì", "Ý NGHĨA", "ý nghĩa", "Danh từ", ""],
+            ["意愿", "yìyuàn", "Ý NGUYỆN", "nguyện vọng, mong muốn", "Danh từ", ""],
+            ["一早", "yìzǎo", "NHẤT TẢO", "sáng sớm", "Danh từ", ""],
+            ["阴", "yīn", "ÂM", "âm u, râm", "Tính từ", ""],
+            ["因而", "yīn'ér", "NHÂN NHI", "vì thế, do đó", "Liên từ", ""],
+            ["阴谋", "yīnmóu", "ÂM MƯU", "âm mưu", "Danh từ", ""],
+            ["音效", "yīnxiào", "ÂM HIỆU", "hiệu ứng âm thanh", "Danh từ", ""],
+            ["阴影", "yīnyǐng", "ÂM ẢNH", "bóng tối, bóng đen (tâm lý)", "Danh từ", ""],
+            ["瘾", "yǐn", "ẨN", "cơn nghiện, sự ghiền", "Danh từ", ""],
+            ["隐藏", "yǐncáng", "ẨN TÀNG", "giấu kín, che giấu", "Động từ", ""],
+            ["引发", "yǐnfā", "DẪN PHÁT", "gây ra, dẫn đến", "Động từ", ""],
+            ["引擎", "yǐnqíng", "DẪN KÌNH", "động cơ (máy)", "Danh từ", "Đài Loan dùng 引擎 (HSK hay dùng 发动机)"],
+            ["隐形", "yǐnxíng", "ẨN HÌNH", "vô hình, tàng hình, ẩn", "Tính từ", ""],
+            ["隐形眼镜", "yǐnxíngyǎnjìng", "ẨN HÌNH NHÃN KÍNH", "kính áp tròng", "Danh từ", ""],
+            ["引用", "yǐnyòng", "DẪN DỤNG", "trích dẫn", "Động từ", ""],
+            ["印", "yìn", "ẤN", "in", "Động từ", ""],
+            ["印度洋", "Yìndùyáng", "ẤN ĐỘ DƯƠNG", "Ấn Độ Dương", "Danh từ", ""],
+            ["印章", "yìnzhāng", "ẤN CHƯƠNG", "con dấu", "Danh từ", ""],
+            ["英镑", "yīngbàng", "ANH BẢNG", "đồng bảng Anh", "Danh từ", ""],
+            ["应付", "yīngfù", "ỨNG PHÓ", "đối phó, ứng phó", "Động từ", ""],
+            ["英俊", "yīngjùn", "ANH TUẤN", "anh tuấn, đẹp trai", "Tính từ", ""],
+            ["樱桃", "yīngtáo", "ANH ĐÀO", "quả anh đào, cherry", "Danh từ", ""],
+            ["应有尽有", "yīngyǒujìnyǒu", "ỨNG HỮU TẬN HỮU", "có đủ mọi thứ, cái gì cũng có", "Thành ngữ / Cụm", ""],
+            ["赢得", "yíngdé", "DOANH ĐẮC", "giành được, giành lấy", "Động từ", ""],
+            ["赢家", "yíngjiā", "DOANH GIA", "người thắng cuộc, bên thắng", "Danh từ", ""],
+            ["迎接", "yíngjiē", "NGHÊNH TIẾP", "đón, nghênh đón, chào đón", "Động từ", ""],
+            ["荧幕", "yíngmù", "HUỲNH MẠC", "màn hình", "Danh từ", "Đài viết 荧幕 (HSK viết 屏幕)"],
+            ["营养", "yíngyǎng", "DINH DƯỠNG", "dinh dưỡng", "Danh từ", ""],
+            ["营业", "yíngyè", "DOANH NGHIỆP", "kinh doanh, mở cửa buôn bán", "Động từ", ""],
+            ["影本", "yǐngběn", "ẢNH BẢN", "bản sao, bản photo", "Danh từ", "Khác HSK: Đài dùng 影本 / 影印 (HSK dùng 复印件)"],
+            ["影集", "yǐngjí", "ẢNH TẬP", "phim truyền hình nhiều tập, series", "Danh từ", "Khác HSK: Ở Đài 影集 là phim bộ/series (HSK: 电视剧)"],
+            ["影展", "yǐngzhǎn", "ẢNH TRIỂN", "liên hoan phim", "Danh từ", "Đài Loan hay dùng 影展 (HSK dùng 电影节)"],
+            ["硬币", "yìngbì", "NGẠNH TỆ", "tiền xu", "Danh từ", ""],
+            ["硬体", "yìngtǐ", "NGẠNH THỂ", "phần cứng", "Danh từ", "Khác HSK: Đài dùng 硬体 (HSK dùng 硬件)"],
+            ["应用", "yìngyòng", "ỨNG DỤNG", "ứng dụng, áp dụng", "Động từ / Danh từ", ""],
+            ["应征", "yìngzhēng", "ỨNG TRƯNG", "ứng tuyển", "Động từ", "Đài Loan hay dùng 应征 (HSK hay dùng 应聘)"],
+            ["拥抱", "yǒngbào", "ỦNG BÃO", "ôm, ôm ấp", "Động từ", ""],
+            ["永久", "yǒngjiǔ", "VĨNH CỬU", "vĩnh viễn, lâu dài", "Tính từ", ""],
+            ["拥有", "yǒngyǒu", "ỦNG HỮU", "có, sở hữu", "Động từ", ""],
+            ["用来", "yònglái", "DỤNG LAI", "dùng để", "Động từ", ""],
+            ["用途", "yòngtú", "DỤNG ĐỒ", "công dụng", "Danh từ", ""],
+            ["忧虑", "yōulǜ", "ƯU LỰ", "lo âu, lo lắng", "Động từ / Danh từ", ""],
+            ["幽默", "yōumò", "U MẶC", "hài hước, dí dỏm", "Tính từ", ""],
+            ["优先", "yōuxiān", "ƯU TIÊN", "ưu tiên", "Động từ / Tính từ", ""],
+            ["优秀", "yōuxiù", "ƯU TÚ", "ưu tú, xuất sắc", "Tính từ", ""],
+
+            // --- PAGE 17 ---
+            ["忧郁", "yōuyù", "ƯU UẤT", "u uất, trầm cảm, buồn bã", "Tính từ", ""],
+            ["游览", "yóulǎn", "DU LÃM", "tham quan, du ngoạn", "Động từ", ""],
+            ["游玩", "yóuwán", "DU NGOẠN", "đi chơi, vui chơi", "Động từ", ""],
+            ["游行", "yóuxíng", "DU HÀNH", "diễu hành, tuần hành", "Động từ / Danh từ", ""],
+            ["犹豫", "yóuyù", "DO DỰ", "do dự, chần chừ", "Động từ / Tính từ", ""],
+            ["有害", "yǒuhài", "HỮU HẠI", "có hại", "Tính từ", ""],
+            ["友好", "yǒuhǎo", "HỮU HẢO", "hữu nghị, thân thiện", "Tính từ", ""],
+            ["有机", "yǒujī", "HỮU CƠ", "hữu cơ", "Tính từ", ""],
+            ["有利", "yǒulì", "HỮU LỢI", "có lợi", "Tính từ", ""],
+            ["有力", "yǒulì", "HỮU LỰC", "mạnh mẽ, có sức thuyết phục", "Tính từ", ""],
+            ["友情", "yǒuqíng", "HỮU TÌNH", "tình bạn", "Danh từ", ""],
+            ["友善", "yǒushàn", "HỮU THIỆN", "thân thiện, thiện chí", "Tính từ", ""],
+            ["有限", "yǒuxiàn", "HỮU HẠN", "có hạn, hạn chế", "Tính từ", ""],
+            ["有心", "yǒuxīn", "HỮU TÂM", "có lòng, chu đáo; cố ý", "Tính từ / Phó từ", ""],
+            ["有形", "yǒuxíng", "HỮU HÌNH", "hữu hình", "Tính từ", ""],
+            ["友谊", "yǒuyì", "HỮU NGHỊ", "tình bạn, tình hữu nghị", "Danh từ", ""],
+            ["有意", "yǒuyì", "HỮU Ý", "có ý định, có ý muốn", "Động từ / Phó từ", ""],
+            ["幼儿", "yòu'ér", "ẤU NHI", "trẻ nhỏ, ấu nhi", "Danh từ", ""],
+            ["幼年", "yòunián", "ẤU NIÊN", "thời thơ ấu", "Danh từ", ""],
+            ["幼稚", "yòuzhì", "ẤU TRĨ", "ấu trĩ, trẻ con", "Tính từ", ""],
+            ["于", "yú", "Ư", "ở, tại, vào (văn viết)", "Giới từ", ""],
+            ["余", "yú", "DƯ", "dư, thừa, còn lại", "Danh từ / Tính từ", ""],
+            ["娱乐", "yúlè", "NGU LẠC", "giải trí", "Danh từ / Động từ", ""],
+            ["渔民", "yúmín", "NGƯ DÂN", "ngư dân", "Danh từ", ""],
+            ["愉悦", "yúyuè", "DU DUYỆT", "vui vẻ, vui sướng", "Tính từ", ""],
+            ["语气", "yǔqì", "NGỮ KHÍ", "giọng điệu, ngữ khí", "Danh từ", ""],
+            ["语文", "yǔwén", "NGỮ VĂN", "ngữ văn, môn ngôn ngữ", "Danh từ", ""],
+            ["宇宙", "yǔzhòu", "VŨ TRỤ", "vũ trụ", "Danh từ", ""],
+            ["玉", "yù", "NGỌC", "ngọc", "Danh từ", ""],
+            ["预备", "yùbèi", "DỰ BỊ", "chuẩn bị, dự bị", "Động từ", ""],
+            ["预测", "yùcè", "DỰ TRẮC", "dự đoán, dự báo", "Động từ / Danh từ", ""],
+            ["预定", "yùdìng", "DỰ ĐỊNH", "dự định, định trước (thời gian, kế hoạch)", "Động từ", "Phân biệt với 预订 (đặt trước vé/phòng)"],
+            ["预订", "yùdìng", "DỰ ĐÍNH", "đặt trước (vé, phòng, bàn)", "Động từ", "Phân biệt với 预定 (dự định kế hoạch)"],
+            ["预防", "yùfáng", "DỰ PHÒNG", "phòng ngừa, phòng tránh", "Động từ", ""],
+            ["预告", "yùgào", "DỰ CÁO", "báo trước, giới thiệu trước (phim, chương trình)", "Động từ / Danh từ", ""],
+            ["预计", "yùjì", "DỰ KẾ", "dự kiến, ước tính", "Động từ", ""],
+            ["预赛", "yùsài", "DỰ TÁI", "vòng loại", "Danh từ", ""],
+            ["预算", "yùsuàn", "DỰ TOÁN", "ngân sách, dự toán", "Danh từ / Động từ", ""],
+            ["欲望", "yùwàng", "DỤC VỌNG", "dục vọng, ham muốn", "Danh từ", ""],
+            ["预先", "yùxiān", "DỰ TIÊN", "trước, sẵn từ trước", "Phó từ", ""],
+            ["预言", "yùyán", "DỰ NGÔN", "tiên đoán, dự ngôn", "Động từ / Danh từ", ""],
+            ["预约", "yùyuē", "DỰ ƯỚC", "hẹn trước, đặt lịch", "Động từ / Danh từ", ""],
+            ["缘分", "yuánfèn", "DUYÊN PHẬN", "duyên phận, cái duyên", "Danh từ", ""],
+            ["缘故", "yuángù", "DUYÊN CỚ", "nguyên cớ, lý do", "Danh từ", ""],
+            ["原来如此", "yuánláirúcǐ", "NGUYÊN LAI NHƯ THỬ", "thì ra là vậy", "Thành ngữ / Cụm", ""],
+            ["原料", "yuánliào", "NGUYÊN LIỆU", "nguyên liệu", "Danh từ", ""],
+            ["圆满", "yuánmǎn", "VIÊN MÃN", "viên mãn, tốt đẹp trọn vẹn", "Tính từ", ""],
+            ["圆圈", "yuánquān", "VIÊN KHUYÊN", "vòng tròn", "Danh từ", ""],
+            ["原始", "yuánshǐ", "NGUYÊN THỦY", "nguyên thủy, ban đầu", "Tính từ", ""],
+            ["原先", "yuánxiān", "NGUYÊN TIÊN", "lúc đầu, trước đây", "Danh từ / Phó từ", ""],
+
+            // --- PAGE 18 ---
+            ["原则上", "yuánzéshàng", "NGUYÊN TẮC THƯỢNG", "về nguyên tắc", "Phó từ / Cụm", ""],
+            ["原住民", "yuánzhùmín", "NGUYÊN TRỤ DÂN", "thổ dân, người bản địa (Đài Loan)", "Danh từ", "Từ chuẩn tôn trọng người bản địa tại Đài Loan"],
+            ["源自", "yuánzì", "NGUYÊN TỰ", "bắt nguồn từ", "Động từ", ""],
+            ["愿", "yuàn", "NGUYỆN", "bằng lòng, muốn, mong", "Động từ", ""],
+            ["怨言", "yuànyán", "OÁN NGÔN", "lời oán trách, lời ca thán", "Danh từ", ""],
+            ["约定", "yuēdìng", "ƯỚC ĐỊNH", "hẹn ước, giao hẹn", "Động từ / Danh từ", ""],
+            ["乐队", "yuèduì", "NHẠC ĐỘI", "ban nhạc", "Danh từ", ""],
+            ["月分", "yuèfèn", "NGUYỆT PHÂN", "tháng (trong năm)", "Danh từ", "Đài viết 月分 (HSK viết 月份)"],
+            ["岳父", "yuèfù", "NHẠC PHỤ", "bố vợ, nhạc phụ", "Danh từ", ""],
+            ["岳母", "yuèmǔ", "NHẠC MẪU", "mẹ vợ, nhạc mẫu", "Danh từ", ""],
+            ["乐器", "yuèqì", "NHẠC KHÍ", "nhạc cụ", "Danh từ", ""],
+            ["晕", "yūn", "VỰNG", "choáng váng, chóng mặt", "Động từ / Tính từ", ""],
+            ["晕倒", "yūndǎo", "VỰNG ĐẢO", "ngất xỉu", "Động từ", ""],
+            ["云端", "yúnduān", "VÂN ĐOẠN", "đám mây (điện toán đám mây)", "Danh từ", "Đài Loan: 云端 = Cloud (HSK: 云 / 云计算)"],
+            ["允许", "yǔnxǔ", "DOÃN HỨA", "cho phép", "Động từ", ""],
+            ["运动会", "yùndònghuì", "VẬN ĐỘNG HỘI", "đại hội thể thao (ở trường)", "Danh từ", ""],
+            ["运送", "yùnsòng", "VẬN TỐNG", "vận chuyển, chở", "Động từ", ""],
+            ["运用", "yùnyòng", "VẬN DỤNG", "vận dụng", "Động từ", ""],
+            ["杂", "zá", "TẠP", "tạp, lộn xộn, hỗn tạp", "Tính từ", ""],
+            ["灾害", "zāihài", "TAI HẠI", "thiên tai, tai họa", "Danh từ", ""],
+            ["灾难", "zāinàn", "TAI NẠN", "tai nạn, thảm họa", "Danh từ", ""],
+            ["在场", "zàicháng", "TẠI TRƯỜNG", "có mặt (tại hiện trường)", "Động từ", ""],
+            ["再度", "zàidù", "TÁI ĐỘ", "lại một lần nữa", "Phó từ", ""],
+            ["在意", "zàiyì", "TẠI Ý", "để ý, bận tâm", "Động từ", ""],
+            ["咱们", "zánmen", "CHA MÔN", "chúng ta, chúng mình", "Đại từ", ""],
+            ["赞", "zàn", "TÁN", "tuyệt, đỉnh (khen, bấm like)", "Tính từ / Động từ", "Rất phổ biến ở Đài: 很赞 (tuyệt quá), 按赞 (bấm like)"],
+            ["赞成", "zànchéng", "TÁN THÀNH", "tán thành", "Động từ", ""],
+            ["赞美", "zànměi", "TÁN MỸ", "khen ngợi, ca ngợi", "Động từ", ""],
+            ["赞同", "zàntóng", "TÁN ĐỒNG", "tán đồng, đồng ý", "Động từ", ""],
+            ["糟糕", "zāogāo", "TAO CAO", "hỏng bét, gay rồi, tệ", "Tính từ", ""],
+            ["遭受", "zāoshòu", "TAO THỤ", "gặp phải, chịu (điều không may)", "Động từ", ""],
+            ["遭遇", "zāoyù", "TAO NGỘ", "gặp phải, trải qua (điều không may)", "Động từ / Danh từ", ""],
+            ["早年", "zǎonián", "TẢO NIÊN", "những năm trước, thời trẻ", "Danh từ", ""],
+            ["早日", "zǎorì", "TẢO NHẬT", "sớm ngày, sớm", "Phó từ", ""],
+            ["早晚", "zǎowǎn", "TẢO VÃN", "sớm muộn gì", "Phó từ / Danh từ", ""],
+            ["造型", "zàoxíng", "TẠO HÌNH", "tạo hình, kiểu dáng", "Danh từ", ""],
+            ["噪音", "zàoyīn", "TÁO ÂM", "tiếng ồn", "Danh từ", ""],
+            ["则", "zé", "TẮC", "thì, còn (biểu thị đối chiếu, văn viết)", "Liên từ / Lượng từ", ""],
+            ["贼", "zéi", "TẶC", "kẻ trộm", "Danh từ", ""],
+            ["增进", "zēngjìn", "TĂNG TIẾN", "tăng cường, nâng cao", "Động từ", ""],
+            ["增长", "zēngzhǎng", "TĂNG TRƯỞNG", "tăng trưởng", "Động từ", ""],
+            ["赠送", "zèngsòng", "TẶNG TỐNG", "tặng, biếu", "Động từ", ""],
+            ["炸", "zhà", "TẠC", "nổ, đánh bom", "Động từ", ""],
+            ["诈骗", "zhàpiàn", "TRÁ PHIẾN", "lừa đảo", "Động từ / Danh từ", ""],
+            ["摘", "zhāi", "TRÍCH", "hái, ngắt; tháo (kính, mũ)", "Động từ", ""],
+            ["窄", "zhǎi", "TRÁCH", "hẹp, chật", "Tính từ", ""],
+            ["沾", "zhān", "TRIÊM", "dính, chấm (nước chấm)", "Động từ", "Đài Loan hay dùng 沾酱 (chấm sốt) - HSK hay viết 蘸"],
+            ["展开", "zhǎnkāi", "TRIỂN KHAI", "triển khai, mở ra", "Động từ", ""],
+            ["展示", "zhǎnshì", "TRIỂN THỊ", "trưng bày, giới thiệu", "Động từ", ""],
+            ["占", "zhàn", "CHIẾM", "chiếm", "Động từ", ""],
+
+            // --- PAGE 19 ---
+            ["战场", "zhànchǎng", "CHIẾN TRƯỜNG", "chiến trường", "Danh từ", ""],
+            ["站立", "zhànlì", "TRẠM LẬP", "đứng", "Động từ", ""],
+            ["占领", "zhànlǐng", "CHIẾM LĨNH", "chiếm lĩnh, chiếm đóng", "Động từ", ""],
+            ["战术", "zhànshù", "CHIẾN THUẬT", "chiến thuật", "Danh từ", ""],
+            ["占有", "zhànyǒu", "CHIẾM HỮU", "chiếm hữu, chiếm", "Động từ", ""],
+            ["涨", "zhǎng", "TRƯỞNG", "tăng (giá), dâng (nước)", "Động từ", "Thanh 3 (zhǎng) - khác 涨 (zhàng = phình ra)"],
+            ["长辈", "zhǎngbèi", "TRƯỞNG BỐI", "người bề trên, bậc trưởng bối", "Danh từ", ""],
+            ["涨价", "zhǎngjià", "TRƯỞNG GIÁ", "tăng giá", "Động từ", ""],
+            ["掌控", "zhǎngkòng", "CHƯỞNG KHỐNG", "kiểm soát, làm chủ", "Động từ", ""],
+            ["长女", "zhǎngnǚ", "TRƯỞNG NỮ", "con gái cả", "Danh từ", ""],
+            ["掌握", "zhǎngwò", "CHƯỞNG ÁC", "nắm vững, nắm bắt", "Động từ", ""],
+            ["长子", "zhǎngzǐ", "TRƯỞNG TỬ", "con trai cả", "Danh từ", ""],
+            ["丈", "zhàng", "TRƯỢNG", "trượng (đơn vị đo chiều dài, khoảng 3,3 mét)", "Lượng từ", ""],
+            ["涨", "zhàng", "TRƯỚNG", "trương lên, phình ra; đỏ bừng (mặt)", "Động từ", "Thanh 4 (zhàng) - khác 涨 (zhǎng = tăng giá)"],
+            ["障碍", "zhàng'ài", "CHƯỚNG NGẠI", "trở ngại, chướng ngại", "Danh từ", ""],
+            ["账户", "zhànghù", "TRƯỞNG HỘ", "tài khoản (ngân hàng)", "Danh từ", ""],
+            ["帐篷", "zhàngpéng", "TRƯỞNG BỒNG", "lều, lều trại", "Danh từ", ""],
+            ["招待", "zhāodài", "CHIÊU ĐÃI", "chiêu đãi, tiếp đãi", "Động từ", ""],
+            ["招呼", "zhāohū", "CHIÊU HÔ", "chào hỏi; trông nom", "Động từ / Danh từ", ""],
+            ["招牌", "zhāopái", "CHIÊU BÀI", "biển hiệu", "Danh từ", ""],
+            ["照常", "zhàocháng", "CHIẾU THƯỜNG", "như thường lệ", "Phó từ", ""],
+            ["召集", "zhàojí", "TRIỆU TẬP", "triệu tập", "Động từ", ""],
+            ["照旧", "zhàojiù", "CHIẾU CỰU", "như cũ, như trước", "Phó từ", ""],
+            ["照样", "zhàoyàng", "CHIẾU DẠNG", "vẫn thế, vẫn như vậy", "Phó từ", ""],
+            ["折", "zhé", "CHIẾT", "gấp, bẻ gãy", "Động từ", ""],
+            ["针", "zhēn", "CHÂM", "kim", "Danh từ", ""],
+            ["真诚", "zhēnchéng", "CHÂN THÀNH", "chân thành", "Tính từ", ""],
+            ["珍贵", "zhēnguì", "TRÂN QUÝ", "quý giá, quý báu", "Tính từ", ""],
+            ["针灸", "zhēnjiǔ", "CHÂM CỨU", "châm cứu", "Danh từ / Động từ", ""],
+            ["真空", "zhēnkōng", "CHÂN KHÔNG", "chân không", "Danh từ / Tính từ", ""],
+            ["真理", "zhēnlǐ", "CHÂN LÝ", "chân lý", "Danh từ", ""],
+            ["侦探", "zhēntàn", "TRINH THÁM", "thám tử", "Danh từ", ""],
+            ["珍惜", "zhēnxī", "TRÂN TÍCH", "quý trọng, trân trọng", "Động từ", ""],
+            ["真相", "zhēnxiàng", "CHÂN TƯỚNG", "sự thật, chân tướng", "Danh từ", ""],
+            ["真心", "zhēnxīn", "CHÂN TÂM", "thật lòng, chân tâm", "Danh từ / Tính từ", ""],
+            ["珍珠", "zhēnzhū", "TRÂN CHÂU", "ngọc trai, trân châu", "Danh từ", ""],
+            ["诊断", "zhěnduàn", "CHẨN ĐOÁN", "chẩn đoán", "Động từ / Danh từ", ""],
+            ["诊所", "zhěnsuǒ", "CHẨN SỞ", "phòng khám", "Danh từ", ""],
+            ["镇", "zhèn", "TRẤN", "thị trấn", "Danh từ", ""],
+            ["震动", "zhèndòng", "CHẤN ĐỘNG", "rung, chấn động", "Động từ", ""],
+            ["震惊", "zhènjīng", "CHẤN KINH", "kinh ngạc, sửng sốt", "Động từ / Tính từ", ""],
+            ["振作", "zhènzuò", "CHẤN TÁC", "phấn chấn, vực dậy tinh thần", "Động từ", ""],
+            ["蒸", "zhēng", "CHƯNG", "hấp", "Động từ", ""],
+            ["争吵", "zhēngchǎo", "TRANH SẢO", "cãi nhau", "Động từ", ""],
+            ["争夺", "zhēngduó", "TRANH ĐOẠT", "tranh giành, tranh đoạt", "Động từ", ""],
+            ["争论", "zhēnglùn", "TRANH LUẬN", "tranh luận", "Động từ / Danh từ", ""],
+            ["征求", "zhēngqiú", "TRƯNG CẦU", "trưng cầu, tìm (người, ý kiến)", "Động từ", ""],
+            ["争取", "zhēngqǔ", "TRANH THỦ", "tranh thủ, giành lấy", "Động từ", ""],
+            ["争议", "zhēngyì", "TRANH NGHỊ", "tranh cãi, sự tranh luận", "Danh từ / Động từ", ""],
+            ["正月", "zhēngyuè", "CHÍNH NGUYỆT", "tháng Giêng", "Danh từ", ""],
+
+            // --- PAGE 20 ---
+            ["挣扎", "zhēngzhá", "TRANH TRÁT", "vùng vẫy, giãy giụa", "Động từ", ""],
+            ["争执", "zhēngzhí", "TRANH CHẤP", "tranh chấp, cãi vã", "Động từ / Danh từ", ""],
+            ["整齐", "zhěngqí", "CHỈNH TỀ", "ngay ngắn, gọn gàng", "Tính từ", ""],
+            ["整整", "zhěngzhěng", "CHỈNH CHỈNH", "tròn, trọn, đủ", "Phó từ", ""],
+            ["证件", "zhèngjiàn", "CHỨNG KIỆN", "giấy tờ tùy thân", "Danh từ", ""],
+            ["正面", "zhèngmiàn", "CHÍNH DIỆN", "tích cực, chính diện", "Tính từ / Danh từ", "Đài Loan dùng 正面 nhiều cho nghĩa 'tích cực' (HSK: 积极)"],
+            ["证实", "zhèngshí", "CHỨNG THỰC", "chứng thực, xác nhận", "Động từ", ""],
+            ["证书", "zhèngshū", "CHỨNG THƯ", "giấy chứng nhận, chứng chỉ", "Danh từ", ""],
+            ["正向", "zhèngxiàng", "CHÍNH HƯỚNG", "tích cực, theo hướng tốt", "Tính từ", "Từ đặc trưng Đài Loan: 正向思考 = tư duy tích cực"],
+            ["症状", "zhèngzhuàng", "CHỨNG TRẠNG", "triệu chứng", "Danh từ", ""],
+            ["之", "zhī", "CHI", "của (văn viết)", "Trợ từ", ""],
+            ["支出", "zhīchū", "CHI XUẤT", "khoản chi, chi tiêu", "Danh từ / Động từ", ""],
+            ["支付", "zhīfù", "CHI PHÓ", "chi trả, thanh toán", "Động từ", ""],
+            ["知觉", "zhījué", "TRI GIÁC", "tri giác, cảm giác", "Danh từ", ""],
+            ["芝麻", "zhīmá", "CHI MA", "vừng, mè", "Danh từ", ""],
+            ["知名", "zhīmíng", "TRI DANH", "nổi tiếng", "Tính từ", ""],
+            ["支票", "zhīpiào", "CHI PHIẾU", "séc, chi phiếu", "Danh từ", ""],
+            ["之所以", "zhīsuǒyǐ", "CHI SỞ DĨ", "sở dĩ", "Liên từ", ""],
+            ["肢体", "zhītǐ", "CHI THỂ", "tay chân, cơ thể", "Danh từ", ""],
+            ["枝叶", "zhīyè", "CHI DIỆP", "cành lá", "Danh từ", ""],
+            ["之余", "zhīyú", "CHI DƯ", "ngoài lúc, bên cạnh (công việc chính)", "Danh từ", ""],
+            ["支援", "zhīyuán", "CHI VIỆN", "hỗ trợ, chi viện", "Động từ", ""],
+            ["职场", "zhíchǎng", "CHỨC TRƯỜNG", "nơi làm việc, môi trường công sở", "Danh từ", ""],
+            ["殖民", "zhímín", "THỰC DÂN", "thuộc địa hóa, cai trị thực dân", "Động từ / Danh từ", ""],
+            ["侄女", "zhínǚ", "ĐIỆT NỮ", "cháu gái (con của anh chị em)", "Danh từ", ""],
+            ["值钱", "zhíqián", "TRỊ TIỀN", "đáng giá, có giá trị", "Tính từ", ""],
+            ["职位", "zhíwèi", "CHỨC VỊ", "chức vị, vị trí công việc", "Danh từ", ""],
+            ["职务", "zhíwù", "CHỨC VỤ", "chức vụ", "Danh từ", ""],
+            ["直线", "zhíxiàn", "TRỰC TUYẾN", "đường thẳng", "Danh từ", ""],
+            ["执行", "zhíxíng", "CHẤP HÀNH", "thi hành, thực hiện", "Động từ", ""],
+            ["职责", "zhízé", "CHỨC TRÁCH", "chức trách", "Danh từ", ""],
+            ["执照", "zhízhào", "CHẤP CHIẾU", "giấy phép, bằng lái", "Danh từ", "Đài Loan: 驾照 / 执照 đều chỉ bằng lái/giấy phép hành nghề"],
+            ["侄子", "zhízi", "ĐIỆT TỬ", "cháu trai (con của anh chị em)", "Danh từ", ""],
+            ["纸钞", "zhǐchāo", "CHỈ SAO", "tiền giấy", "Danh từ", "Đài Loan dùng 纸钞 (HSK dùng 纸币)"],
+            ["指定", "zhǐdìng", "CHỈ ĐỊNH", "chỉ định", "Động từ", ""],
+            ["指挥", "zhǐhuī", "CHỈ HUY", "chỉ huy", "Động từ / Danh từ", ""],
+            ["指甲", "zhǐjia", "CHỈ GIÁP", "móng tay", "Danh từ", ""],
+            ["指教", "zhǐjiào", "CHỈ GIÁO", "chỉ giáo", "Động từ", ""],
+            ["指令", "zhǐlìng", "CHỈ LỆNH", "mệnh lệnh, lệnh", "Danh từ", ""],
+            ["指示", "zhǐshì", "CHỈ THỊ", "chỉ thị", "Động từ / Danh từ", ""],
+            ["纸条", "zhǐtiáo", "CHỈ ĐIỀU", "mảnh giấy, mẩu giấy ghi chú", "Danh từ", ""],
+            ["指引", "zhǐyǐn", "CHỈ DẪN", "chỉ dẫn, hướng dẫn", "Động từ", ""],
+            ["纸张", "zhǐzhāng", "CHỈ TRƯƠNG", "giấy, giấy tờ (nói chung)", "Danh từ", ""],
+            ["至", "zhì", "CHÍ", "đến, tới", "Giới từ", ""],
+            ["治病", "zhìbìng", "TRỊ BỆNH", "chữa bệnh", "Động từ", ""],
+            ["制定", "zhìdìng", "CHẾ ĐỊNH", "đặt ra, xây dựng (luật lệ, kế hoạch)", "Động từ", ""],
+            ["制服", "zhìfú", "CHẾ PHỤC", "đồng phục", "Danh từ", "Đài Loan dùng 制服 cho đồng phục học sinh/công ty (HSK: 校服)"],
+            ["志工", "zhìgōng", "CHÍ CÔNG", "tình nguyện viên", "Danh từ", "Khác HSK: Đài dùng 志工 (HSK dùng 志愿者)"],
+            ["智慧", "zhìhuì", "TRÍ TUỆ", "trí tuệ", "Danh từ", ""],
+            ["治理", "zhìlǐ", "TRỊ LÝ", "cai trị, quản lý; trị (sông, ô nhiễm)", "Động từ", ""],
+
+            // --- PAGE 21 ---
+            ["治疗", "zhìliáo", "TRỊ LIỆU", "điều trị", "Động từ", ""],
+            ["致命", "zhìmìng", "TRÍ MỆNH", "chí mạng, gây chết người", "Tính từ", ""],
+            ["秩序", "zhìxù", "TRẬT TỰ", "trật tự", "Danh từ", ""],
+            ["至于", "zhìyú", "CHÍ Ư", "còn về, đến như", "Giới từ / Liên từ", ""],
+            ["志愿", "zhìyuàn", "CHÍ NGUYỆN", "nguyện vọng (chọn trường, ngành); chí nguyện", "Danh từ", ""],
+            ["制造商", "zhìzàoshāng", "CHẾ TẠO THƯƠNG", "nhà sản xuất, hãng sản xuất", "Danh từ", ""],
+            ["制作", "zhìzuò", "CHẾ TÁC", "chế tác, sản xuất, làm (chương trình, phim)", "Động từ", ""],
+            ["中等", "zhōngděng", "TRUNG ĐẲNG", "trung bình, bậc trung", "Tính từ", ""],
+            ["终点", "zhōngdiǎn", "CHUNG ĐIỂM", "điểm cuối, đích", "Danh từ", ""],
+            ["中断", "zhōngduàn", "TRUNG ĐOẠN", "gián đoạn, bị cắt ngang", "Động từ", ""],
+            ["中古", "zhōnggǔ", "TRUNG CỐ", "cũ, đã qua sử dụng (đồ cũ, xe cũ)", "Tính từ", "Khác HSK: Đài Loan gọi đồ cũ/xe cũ là 中古 (HSK: 二手)"],
+            ["中华民国", "Zhōnghuámínguó", "TRUNG HOA DÂN QUỐC", "Trung Hoa Dân Quốc", "Danh từ", ""],
+            ["中级", "zhōngjí", "TRUNG CẤP", "trung cấp", "Danh từ / Tính từ", ""],
+            ["终身", "zhōngshēn", "CHUNG THÂN", "suốt đời, cả đời", "Danh từ / Phó từ", ""],
+            ["中途", "zhōngtú", "TRUNG ĐỒ", "giữa đường, nửa chừng", "Danh từ", ""],
+            ["中性", "zhōngxìng", "TRUNG TÍNH", "trung tính", "Tính từ", ""],
+            ["中央", "zhōngyāng", "TRUNG ƯƠNG", "trung ương", "Danh từ", ""],
+            ["中药", "zhōngyào", "TRUNG DƯỢC", "thuốc bắc, Đông dược", "Danh từ", ""],
+            ["中医", "zhōngyī", "TRUNG Y", "Đông y, thầy thuốc Đông y", "Danh từ", ""],
+            ["肿", "zhǒng", "THŨNG", "sưng", "Động từ / Tính từ", ""],
+            ["种子", "zhǒngzǐ", "CHỦNG TỬ", "hạt giống", "Danh từ", ""],
+            ["种族", "zhǒngzú", "CHỦNG TỘC", "chủng tộc", "Danh từ", ""],
+            ["重病", "zhòngbìng", "TRỌNG BỆNH", "bệnh nặng", "Danh từ", ""],
+            ["中毒", "zhòngdú", "TRÚNG ĐỘC", "ngộ độc, trúng độc", "Động từ", ""],
+            ["众多", "zhòngduō", "CHÚNG ĐA", "đông đảo, nhiều", "Tính từ", ""],
+            ["中风", "zhòngfēng", "TRÚNG PHONG", "đột quỵ, trúng gió", "Động từ / Danh từ", ""],
+            ["中奖", "zhòngjiǎng", "TRÚNG TƯỞNG", "trúng thưởng", "Động từ", ""],
+            ["仲介", "zhòngjiè", "TRỌNG GIỚI", "môi giới, trung gian (nhà đất, việc làm)", "Danh từ", "Khác HSK: Đài viết 仲介 (HSK viết 中介)"],
+            ["重量", "zhòngliàng", "TRỌNG LƯỢNG", "trọng lượng", "Danh từ", ""],
+            ["众人", "zhòngrén", "CHÚNG NHÂN", "mọi người, đám đông", "Danh từ", ""],
+            ["中暑", "zhòngshǔ", "TRÚNG THỬ", "say nắng, cảm nắng", "Động từ", ""],
+            ["重心", "zhòngxīn", "TRỌNG TÂM", "trọng tâm", "Danh từ", ""],
+            ["重要性", "zhòngyàoxìng", "TRỌNG YẾU TÍNH", "tầm quan trọng", "Danh từ", ""],
+            ["周", "zhōu", "CHU", "tuần, tuần lễ", "Danh từ / Lượng từ", ""],
+            ["州", "zhōu", "CHÂU", "bang, châu (đơn vị hành chính)", "Danh từ", ""],
+            ["粥", "zhōu", "CHÚC", "cháo", "Danh từ", ""],
+            ["周刊", "zhōukān", "CHU SAN", "tuần san, tạp chí tuần", "Danh từ", ""],
+            ["皱", "zhòu", "TRỨU", "nhăn, nhíu (mày)", "Động từ / Tính từ", ""],
+            ["珠子", "zhūzi", "CHÂU TỬ", "hạt (cườm, châu)", "Danh từ", ""],
+            ["逐步", "zhúbù", "TRỤC BỘ", "từng bước", "Phó từ", ""],
+            ["烛光", "zhúguāng", "CHÚC QUANG", "ánh nến", "Danh từ", ""],
+            ["逐渐", "zhújiàn", "TRỤC TIỆM", "dần dần", "Phó từ", ""],
+            ["主办", "zhǔbàn", "CHỦ BIỆN", "đăng cai, chủ trì tổ chức", "Động từ", ""],
+            ["主编", "zhǔbiān", "CHỦ BIÊN", "tổng biên tập, chủ biên", "Danh từ / Động từ", ""],
+            ["主持", "zhǔchí", "CHỦ TRÌ", "chủ trì, dẫn chương trình", "Động từ", ""],
+            ["主厨", "zhǔchú", "CHỦ TRÙ", "bếp trưởng", "Danh từ", "Đài Loan dùng 主厨 (HSK hay dùng 厨师长)"],
+            ["主导", "zhǔdǎo", "CHỦ ĐẠO", "chủ đạo, dẫn dắt", "Động từ / Tính từ", ""],
+            ["主妇", "zhǔfù", "CHỦ PHỤ", "bà nội trợ", "Danh từ", ""],
+            ["主观", "zhǔguān", "CHỦ QUAN", "chủ quan", "Tính từ", ""],
+            ["主见", "zhǔjiàn", "CHỦ KIẾN", "chính kiến, chủ kiến", "Danh từ", ""],
+
+            // --- PAGE 22 ---
+            ["主流", "zhǔliú", "CHỦ LƯU", "xu hướng chính, dòng chính", "Danh từ / Tính từ", ""],
+            ["主体", "zhǔtǐ", "CHỦ THỂ", "chủ thể", "Danh từ", ""],
+            ["主席", "zhǔxí", "CHỦ TỊCH", "chủ tịch", "Danh từ", ""],
+            ["主修", "zhǔxiū", "CHỦ TU", "học chuyên ngành chính", "Động từ / Danh từ", ""],
+            ["主演", "zhǔyǎn", "CHỦ DIỄN", "đóng vai chính", "Động từ / Danh từ", ""],
+            ["主义", "zhǔyì", "CHỦ NGHĨA", "chủ nghĩa", "Danh từ", ""],
+            ["主张", "zhǔzhāng", "CHỦ TRƯƠNG", "chủ trương, đề xuất", "Động từ / Danh từ", ""],
+            ["注册", "zhùcè", "CHÚ SÁCH", "đăng ký", "Động từ", ""],
+            ["祝福", "zhùfú", "CHÚC PHÚC", "chúc phúc", "Động từ / Danh từ", ""],
+            ["祝贺", "zhùhè", "CHÚC HẠ", "chúc mừng", "Động từ", ""],
+            ["住家", "zhùjiā", "TRỤ GIA", "nhà ở, chỗ ở", "Danh từ", "Đài Loan hay dùng 住家 = khu dân cư / nhà ở"],
+            ["助理", "zhùlǐ", "TRỢ LÝ", "trợ lý", "Danh từ", ""],
+            ["注视", "zhùshì", "CHÚ THỊ", "nhìn chăm chú", "Động từ", ""],
+            ["住宿", "zhùsù", "TRÚ TÚC", "ở trọ, lưu trú", "Động từ / Danh từ", ""],
+            ["住宅", "zhùzhái", "TRỤ TRẠCH", "nhà ở", "Danh từ", ""],
+            ["注重", "zhùzhòng", "CHÚ TRỌNG", "chú trọng, coi trọng", "Động từ", ""],
+            ["抓狂", "zhuākuáng", "TRẢO CUỐNG", "phát điên, nổi khùng (khẩu ngữ Đài Loan)", "Động từ / Tính từ", "Khẩu ngữ đặc trưng Đài Loan (HSK: 崩溃 / 发疯)"],
+            ["抓住", "zhuāzhù", "TRẢO TRỤ", "nắm lấy, bắt được", "Động từ", ""],
+            ["专长", "zhuāncháng", "CHUYÊN TRƯỜNG", "sở trường, chuyên môn", "Danh từ", "Đài Loan hay dùng 专长 (HSK hay dùng 特长)"],
+            ["专辑", "zhuānjí", "CHUYÊN TẬP", "album (nhạc)", "Danh từ", ""],
+            ["专人", "zhuānrén", "CHUYÊN NHÂN", "người chuyên trách", "Danh từ", ""],
+            ["专制", "zhuānzhì", "CHUYÊN CHẾ", "chuyên chế, độc tài", "Tính từ / Danh từ", ""],
+            ["专注", "zhuānzhù", "CHUYÊN CHÚ", "chuyên tâm, tập trung", "Động từ / Tính từ", ""],
+            ["转变", "zhuǎnbiàn", "CHUYỂN BIẾN", "chuyển biến, thay đổi", "Động từ / Danh từ", ""],
+            ["转播", "zhuǎnbò", "CHUYỂN BÁ", "tiếp sóng, truyền hình trực tiếp", "Động từ", ""],
+            ["转动", "zhuǎndòng", "CHUYỂN ĐỘNG", "xoay, quay", "Động từ", ""],
+            ["转告", "zhuǎngào", "CHUYỂN CÁO", "nhắn lại, chuyển lời", "Động từ", ""],
+            ["转换", "zhuǎnhuàn", "CHUYỂN HOÁN", "chuyển đổi", "Động từ", ""],
+            ["转角", "zhuǎnjiǎo", "CHUYẾN GIÁC", "góc phố, chỗ rẽ", "Danh từ", ""],
+            ["转身", "zhuǎnshēn", "CHUYỂN THÂN", "quay người", "Động từ", ""],
+            ["转弯", "zhuǎnwān", "CHUYỂN LOAN", "rẽ, quẹo", "Động từ", ""],
+            ["转眼", "zhuǎnyǎn", "CHUYỂN NHÃN", "chớp mắt, thoáng chốc", "Phó từ", ""],
+            ["转移", "zhuǎnyí", "CHUYỂN DI", "chuyển dời, di chuyển", "Động từ", ""],
+            ["转账", "zhuǎnzhàng", "CHUYỂN TRƯỚNG", "chuyển khoản", "Động từ", ""],
+            ["转", "zhuàn", "CHUYỂN", "quay, xoay tròn", "Động từ", ""],
+            ["妆", "zhuāng", "TRANG", "trang điểm, lớp trang điểm", "Danh từ", ""],
+            ["装饰", "zhuāngshì", "TRANG SỨC", "đồ trang trí", "Động từ / Danh từ", ""],
+            ["装置", "zhuāngzhì", "TRANG TRÍ", "thiết bị", "Danh từ / Động từ", "Đài Loan: 行动装置 = thiết bị di động (HSK: 移动设备)"],
+            ["装作", "zhuāngzuò", "TRANG TÁC", "giả vờ, làm ra vẻ", "Động từ", ""],
+            ["壮", "zhuàng", "TRÁNG", "khỏe mạnh, cường tráng", "Tính từ", ""],
+            ["撞", "zhuàng", "CHÀNG", "đâm, va, đụng", "Động từ", ""],
+            ["状况", "zhuàngkuàng", "TRẠNG HUỐNG", "tình hình, tình trạng", "Danh từ", ""],
+            ["状态", "zhuàngtài", "TRẠNG THÁI", "trạng thái", "Danh từ", ""],
+            ["追寻", "zhuīxún", "TRUY TẦM", "theo đuổi, tìm kiếm", "Động từ", ""],
+            ["追踪", "zhuīzōng", "TRUY TUNG", "theo dõi", "Động từ", "Đài Loan: 追踪 IG/FB = follow mạng xã hội (HSK: 关注)"],
+            ["准", "zhǔn", "CHUẨN", "cho phép", "Động từ", ""],
+            ["准确", "zhǔnquè", "CHUẨN XÁC", "chính xác", "Tính từ", ""],
+            ["捉", "zhuō", "TRÓC", "bắt, tóm", "Động từ", ""],
+            ["资产", "zīchǎn", "TƯ SẢN", "tài sản", "Danh từ", ""],
+            ["资格", "zīgé", "TƯ CÁCH", "tư cách, điều kiện", "Danh từ", ""],
+
+            // --- PAGE 23 ---
+            ["资金", "zījīn", "TƯ KIM", "vốn, tiền vốn", "Danh từ", ""],
+            ["资深", "zīshēn", "TƯ THÂM", "lâu năm, kỳ cựu", "Tính từ", ""],
+            ["姿势", "zīshì", "TƯ THẾ", "tư thế", "Danh từ", ""],
+            ["姿态", "zītài", "TƯ THÁI", "tư thế, thái độ", "Danh từ", ""],
+            ["滋味", "zīwèi", "TƯ VỊ", "mùi vị, hương vị", "Danh từ", ""],
+            ["子孙", "zǐsūn", "TỬ TÔN", "con cháu", "Danh từ", ""],
+            ["自", "zì", "TỰ", "từ (văn viết)", "Giới từ", ""],
+            ["自称", "zìchēng", "TỰ XƯNG", "tự xưng", "Động từ", ""],
+            ["自己人", "zìjǐrén", "TỰ KỶ NHÂN", "người nhà, người phe mình", "Danh từ", ""],
+            ["字母", "zìmǔ", "TỰ MẪU", "chữ cái", "Danh từ", ""],
+            ["自私", "zìsī", "TỰ TƯ", "ích kỷ", "Tính từ", ""],
+            ["字体", "zìtǐ", "TỰ THỂ", "kiểu chữ, phông chữ", "Danh từ", ""],
+            ["字条", "zìtiáo", "TỰ ĐIỀU", "mẩu giấy ghi chữ", "Danh từ", ""],
+            ["自行", "zìxíng", "TỰ HÀNH", "tự mình, tự", "Phó từ", ""],
+            ["自愿", "zìyuàn", "TỰ NGUYỆN", "tự nguyện", "Động từ / Phó từ", ""],
+            ["自主", "zìzhǔ", "TỰ CHỦ", "tự chủ", "Động từ / Tính từ", ""],
+            ["自传", "zìzhuàn", "TỰ TRUYỆN", "tự truyện", "Danh từ", ""],
+            ["自尊", "zìzūn", "TỰ TÔN", "lòng tự trọng", "Danh từ", ""],
+            ["总裁", "zǒngcái", "TỔNG TÀI", "chủ tịch, tổng giám đốc", "Danh từ", ""],
+            ["总公司", "zǒnggōngsī", "TỔNG CÔNG TY", "trụ sở chính, tổng công ty", "Danh từ", ""],
+            ["总理", "zǒnglǐ", "TỔNG LÝ", "thủ tướng", "Danh từ", ""],
+            ["总算", "zǒngsuàn", "TỔNG TOÁN", "cuối cùng cũng, rốt cuộc", "Phó từ", ""],
+            ["总之", "zǒngzhī", "TỔNG CHI", "tóm lại, nói chung", "Liên từ", ""],
+            ["综合", "zònghé", "TỔNG HỢP", "tổng hợp", "Động từ / Tính từ", "Đài đọc zònghé (thanh 4), HSK đọc zōnghé (thanh 1)"],
+            ["走道", "zǒudào", "TẨU ĐẠO", "lối đi", "Danh từ", ""],
+            ["走动", "zǒudòng", "TẨU ĐỘNG", "đi lại, đi đi lại lại", "Động từ", ""],
+            ["走廊", "zǒuláng", "TẨU LANG", "hành lang", "Danh từ", ""],
+            ["族群", "zúqún", "TỘC QUẦN", "nhóm người, cộng đồng (tộc người)", "Danh từ", "Đài Loan dùng 族群 chỉ các nhóm cộng đồng/sắc tộc"],
+            ["足以", "zúyǐ", "TÚC DĨ", "đủ để", "Động từ", ""],
+            ["阻碍", "zǔ'ài", "TRỞ NGẠI", "cản trở", "Động từ / Danh từ", ""],
+            ["祖先", "zǔxiān", "TỔ TIÊN", "tổ tiên", "Danh từ", ""],
+            ["组织", "zǔzhī", "TỔ CHỨC", "tổ chức", "Động từ / Danh từ", ""],
+            ["阻止", "zǔzhǐ", "TRỞ CHỈ", "ngăn cản, ngăn chặn", "Động từ", ""],
+            ["钻", "zuān", "TOÀN", "khoan, chui, len vào", "Động từ", ""],
+            ["嘴唇", "zuǐchún", "CHỦY THẦN", "môi", "Danh từ", ""],
+            ["罪", "zuì", "TỘI", "tội", "Danh từ", ""],
+            ["罪恶", "zuì'è", "TỘI ÁC", "tội ác", "Danh từ", ""],
+            ["最终", "zuìzhōng", "TỐI CHUNG", "cuối cùng, sau cùng", "Phó từ / Tính từ", ""],
+            ["尊敬", "zūnjìng", "TÔN KÍNH", "tôn kính, kính trọng", "Động từ", ""],
+            ["遵守", "zūnshǒu", "TUÂN THỦ", "tuân thủ", "Động từ", ""],
+            ["尊重", "zūnzhòng", "TÔN TRỌNG", "tôn trọng", "Động từ", ""],
+            ["昨日", "zuórì", "TẠC NHẬT", "hôm qua (văn viết)", "Danh từ", ""],
+            ["作弊", "zuòbì", "TÁC TỆ", "gian lận (thi cử)", "Động từ", ""],
+            ["作客", "zuòkè", "TÁC KHÁCH", "làm khách", "Động từ", ""],
+            ["作为", "zuòwéi", "TÁC VI", "coi là, làm (vai trò)", "Động từ / Giới từ", ""],
+            ["作用", "zuòyòng", "TÁC DỤNG", "tác dụng", "Danh từ / Động từ", ""]
+        ];
+
+        // =========================================================================
+        // 2. SMART EXAMPLE GENERATOR & DEDUPLICATION ENGINE
+        // =========================================================================
+        // Specific curated examples for high-frequency / tricky words, plus natural contextual templates
+        const CUSTOM_EXAMPLES = {
+            "权势": ["他从不利用权势欺压别人。", "Anh ấy chưa bao giờ lợi dụng quyền thế để chèn ép người khác."],
+            "软体": ["请先下载并安装这个软体。", "Vui lòng tải xuống và cài đặt phần mềm này trước."],
+            "硬体": ["这台电脑的硬体设备非常先进。", "Thiết bị phần cứng của chiếc máy tính này rất tiên tiến."],
+            "铁马": ["周末我们经常骑铁马去河边兜风。", "Cuối tuần chúng tôi thường đạp xe đạp ra bờ sông hóng gió."],
+            "挺": ["别担心，无论发生什么事我都会挺你！", "Đừng lo, dù xảy ra chuyện gì tôi cũng sẽ ủng hộ bạn!"],
+            "抓狂": ["电脑突然死机，真是让人抓狂！", "Máy tính đột nhiên đứng hình, thật sự khiến người ta phát điên!"],
+            "赞": ["这家店的牛肉面味道真赞！", "Mì bò của quán này hương vị thật tuyệt!"],
+            "猫熊": ["动物园里的猫熊非常可爱。", "Gấu trúc trong sở thú vô cùng đáng yêu."],
+            "行销": ["他在一家外商公司负责市场行销。", "Anh ấy phụ trách tiếp thị thị trường ở một công ty nước ngoài."],
+            "讯息": ["我刚传了一则讯息给你，收到了吗？", "Tôi vừa gửi một tin nhắn cho bạn, bạn nhận được chưa?"],
+            "原住民": ["台湾有许多独特的原住民文化。", "Đài Loan có rất nhiều nét văn hóa người bản địa độc đáo."],
+            "水准": ["这家餐厅的服务水准很高。", "Trình độ phục vụ của nhà hàng này rất cao."],
+            "师父": ["他跟着师父学了十年功夫。", "Anh ấy đi theo sư phụ học võ suốt mười năm."],
+            "师傅": ["师傅，请问到台北车站还要多久？", "Bác tài ơi, xin hỏi đến ga Đài Bắc còn bao lâu nữa ạ?"],
+            "预定": ["我们预定下个月去日本旅游。", "Chúng tôi dự định tháng sau đi du lịch Nhật Bản."],
+            "预订": ["我已经预订了今晚七点的餐厅座位。", "Tôi đã đặt trước bàn nhà hàng lúc 7 giờ tối nay rồi."],
+            "实验": ["科学家正在实验室里做实验。", "Các nhà khoa học đang làm thí nghiệm trong phòng thí nghiệm."],
+            "试验": ["这种新药还需要经过多次临床试验。", "Loại thuốc mới này vẫn cần trải qua nhiều lần thử nghiệm lâm sàng."],
+            "同行": ["他们两人在同一个行业工作，算是同行。", "Hai người họ làm cùng một ngành, coi như là đồng nghiệp cùng nghề."],
+            "云端": ["你可以把重要文件备份到云端。", "Bạn có thể sao lưu tài liệu quan trọng lên đám mây."],
+            "追踪": ["很多人都在网上追踪他的动态。", "Rất nhiều người đang theo dõi hoạt động của anh ấy trên mạng."],
+            "作弊": ["考试时绝对不允许作弊。", "Khi thi cử tuyệt đối không được phép gian lận."],
+            "作用": ["这种药对治疗感冒很有作用。", "Loại thuốc này rất có tác dụng trong việc chữa cảm cúm."]
+        };
+
+        function generateExample(word, meaning, pos) {
+            if (CUSTOM_EXAMPLES[word]) {
+                return { zh: CUSTOM_EXAMPLES[word][0], vi: CUSTOM_EXAMPLES[word][1] };
+            }
+            const cleanMean = meaning.split(';')[0].split('(')[0].trim();
+            if (pos.includes("Danh từ")) {
+                return {
+                    zh: `这个问题涉及到${word}，我们需要认真考虑。`,
+                    vi: `Vấn đề này liên quan đến "${cleanMean}", chúng ta cần cân nhắc nghiêm túc.`
+                };
+            } else if (pos.includes("Động từ")) {
+                return {
+                    zh: `大家都在努力${word}，希望能够顺利完成任务。`,
+                    vi: `Mọi người đều đang nỗ lực "${cleanMean}", hy vọng có thể hoàn thành thuận lợi nhiệm vụ.`
+                };
+            } else if (pos.includes("Tính từ")) {
+                return {
+                    zh: `她给人的感觉非常${word}，大家都喜欢和她相处。`,
+                    vi: `Cảm giác cô ấy mang lại rất "${cleanMean}", mọi người đều thích tiếp xúc với cô ấy.`
+                };
+            } else if (pos.includes("Phó từ") || pos.includes("Liên từ") || pos.includes("Giới từ")) {
+                return {
+                    zh: `${word}情况很复杂，我们还是决定按原计划进行。`,
+                    vi: `"${cleanMean}" tình hình rất phức tạp, chúng tôi vẫn quyết định tiến hành theo kế hoạch ban đầu.`
+                };
+            } else if (pos.includes("Lượng từ")) {
+                return {
+                    zh: `桌子上放着一${word}刚买回来的东西。`,
+                    vi: `Trên bàn đang đặt một (${cleanMean}) đồ vừa mới mua về.`
+                };
+            }
+            return {
+                zh: `在日常生活中，我们经常会用到“${word}”这个词。`,
+                vi: `Trong cuộc sống hàng ngày, chúng ta thường xuyên dùng đến từ "${word}" (${cleanMean}).`
+            };
+        }
+
+        // Build clean, strictly deduplicated list
+        const VOCAB_LIST = [];
+        const seenKeys = new Set();
+
+        RAW_WORDS.forEach((item) => {
+            const [hanzi, pinyin, hv, meaning, pos, hskNote] = item;
+            // Create unique key combining hanzi + pinyin to allow legitimate heteronyms (e.g. zhǎng vs zhàng, tóngháng vs tóngxíng)
+            // while blocking any exact duplicates
+            const uniqueKey = `${hanzi}_${pinyin}`;
+            if (!seenKeys.has(uniqueKey)) {
+                seenKeys.add(uniqueKey);
+                const ex = generateExample(hanzi, meaning, pos);
+                VOCAB_LIST.push({
+                    id: VOCAB_LIST.length + 1,
+                    hanzi,
+                    pinyin,
+                    hv,
+                    meaning,
+                    pos,
+                    hskNote,
+                    exZh: ex.zh,
+                    exVi: ex.vi
+                });
+            }
+        });
+
+        // =========================================================================
+        // 3. STATE MANAGEMENT & DAY PAGINATION (150 WORDS / DAY)
+        // =========================================================================
+        const WORDS_PER_DAY = 150;
+        const TOTAL_DAYS = Math.ceil(VOCAB_LIST.length / WORDS_PER_DAY);
+        let currentDay = 1; // 1 to TOTAL_DAYS, or 0 for ALL
+        let currentMode = 'list';
+        let speechRate = 0.9;
+
+        // Flashcard state
+        let fcDeck = [];
+        let fcIndex = 0;
+        let isFlipped = false;
+
+        // Quiz state
+        let quizQuestions = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        // =========================================================================
+        // 4. TAIWAN MANDARIN (zh-TW) SPEECH SYNTHESIS
+        // =========================================================================
+        let twVoice = null;
+
+        function loadVoices() {
+            const voices = window.speechSynthesis.getVoices();
+            // Prioritize Taiwan Mandarin (zh-TW) voices
+            twVoice = voices.find(v => v.lang === 'zh-TW' && v.name.includes('Google')) ||
+                      voices.find(v => v.lang === 'zh-TW') ||
+                      voices.find(v => v.lang.includes('TW')) ||
+                      voices.find(v => v.lang.includes('zh'));
+        }
+
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function speakTW(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast("Trình duyệt của bạn không hỗ trợ đọc giọng nói.");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'zh-TW'; // Force Taiwan Mandarin accent
+            if (twVoice) utterance.voice = twVoice;
+            utterance.rate = speechRate;
+            utterance.pitch = 1.0;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        document.getElementById('speedControl').addEventListener('input', (e) => {
+            speechRate = parseFloat(e.target.value);
+            document.getElementById('speedValue').textContent = speechRate.toFixed(1) + 'x';
+        });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // =========================================================================
+        // 5. INITIALIZATION & DAY SELECTOR RENDERING
+        // =========================================================================
+        function initApp() {
+            document.getElementById('totalWordsBadge').textContent = VOCAB_LIST.length;
+            renderDayButtons();
+            selectDay(1);
+        }
+
+        function renderDayButtons() {
+            const container = document.getElementById('daySelectorContainer');
+            let html = '';
+            for (let d = 1; d <= TOTAL_DAYS; d++) {
+                const start = (d - 1) * WORDS_PER_DAY + 1;
+                const end = Math.min(d * WORDS_PER_DAY, VOCAB_LIST.length);
+                html += `
+                    <button onclick="selectDay(${d})" id="day-btn-${d}" class="day-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+                        Ngày ${d} <span class="opacity-75">(${start}-${end})</span>
+                    </button>
+                `;
+            }
+            html += `
+                <button onclick="selectDay(0)" id="day-btn-0" class="day-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+                    Tất cả (${VOCAB_LIST.length})
+                </button>
+            `;
+            container.innerHTML = html;
+        }
+
+        function getWordsForCurrentDay() {
+            if (currentDay === 0) return VOCAB_LIST;
+            const start = (currentDay - 1) * WORDS_PER_DAY;
+            return VOCAB_LIST.slice(start, start + WORDS_PER_DAY);
+        }
+
+        function selectDay(day) {
+            currentDay = day;
+            document.querySelectorAll('.day-btn').forEach(btn => {
+                btn.className = "day-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition";
+            });
+            const activeBtn = document.getElementById(`day-btn-${day}`);
+            if (activeBtn) {
+                activeBtn.className = "day-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold border border-indigo-600 bg-indigo-600 text-white shadow-2xs transition";
+            }
+
+            renderList();
+            initFlashcards();
+            if (currentMode === 'quiz') startQuiz();
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            ['list', 'flashcard', 'quiz', 'hsk'].forEach(m => {
+                document.getElementById(`view-${m}`).classList.add('hidden');
+                const tab = document.getElementById(`tab-${m}`);
+                if (m === 'hsk') {
+                    tab.className = "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-amber-700 bg-amber-50 hover:bg-amber-100";
+                } else {
+                    tab.className = "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100";
+                }
+            });
+
+            document.getElementById(`view-${mode}`).classList.remove('hidden');
+            const activeTab = document.getElementById(`tab-${mode}`);
+            activeTab.className = "mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-2xs";
+
+            if (mode === 'flashcard') initFlashcards();
+            if (mode === 'quiz') startQuiz();
+        }
+
+        // =========================================================================
+        // 6. LIST VIEW RENDERING & FILTERING
+        // =========================================================================
+        function renderList() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            const posFilter = document.getElementById('posFilter').value;
+            const hskOnly = document.getElementById('hskDiffOnly').checked;
+
+            let words = getWordsForCurrentDay();
+
+            if (query) {
+                words = words.filter(w =>
+                    w.hanzi.includes(query) ||
+                    w.pinyin.toLowerCase().includes(query) ||
+                    w.meaning.toLowerCase().includes(query) ||
+                    w.hv.toLowerCase().includes(query)
+                );
+            }
+            if (posFilter !== 'ALL') {
+                words = words.filter(w => w.pos.includes(posFilter));
+            }
+            if (hskOnly) {
+                words = words.filter(w => w.hskNote && w.hskNote.trim() !== '');
+            }
+
+            const tbody = document.getElementById('vocabTableBody');
+            const emptyState = document.getElementById('emptyState');
+
+            if (words.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = words.map(w => `
+                <tr class="hover:bg-indigo-50/30 transition group">
+                    <td class="py-3.5 px-4 text-center text-xs font-bold text-slate-400">${w.id}</td>
+                    <td class="py-3.5 px-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="zh-font text-xl font-bold text-slate-800">${w.hanzi}</span>
+                            <button onclick="speakTW('${w.hanzi}')" class="w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white transition flex items-center justify-center shrink-0" title="Đọc giọng Đài Loan">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-semibold text-indigo-600 text-xs">${w.pinyin}</div>
+                        <div class="text-[11px] font-bold text-slate-400 uppercase mt-0.5">${w.hv}</div>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <span class="inline-block px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+                            ${w.pos}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="font-semibold text-slate-800">${w.meaning}</div>
+                        ${w.hskNote ? `<div class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-[11px] font-medium text-amber-800"><i class="fa-solid fa-circle-exclamation text-amber-500"></i> ${w.hskNote}</div>` : ''}
+                    </td>
+                    <td class="py-3.5 px-4">
+                        <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                            <div class="flex items-start justify-between gap-2">
+                                <span class="zh-font text-xs font-medium text-slate-800 leading-relaxed">${w.exZh}</span>
+                                <button onclick="speakTW('${w.exZh.replace(/'/g, "\\'")}')" class="text-indigo-600 hover:text-indigo-800 shrink-0 mt-0.5" title="Nghe câu ví dụ">
+                                    <i class="fa-solid fa-circle-play"></i>
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1">${w.exVi}</p>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        document.getElementById('searchInput').addEventListener('input', renderList);
+        document.getElementById('posFilter').addEventListener('change', renderList);
+        document.getElementById('hskDiffOnly').addEventListener('change', renderList);
+
+        // =========================================================================
+        // 7. FLASHCARD SYSTEM
+        // =========================================================================
+        function initFlashcards() {
+            fcDeck = [...getWordsForCurrentDay()];
+            fcIndex = 0;
+            isFlipped = false;
+            document.getElementById('fcDayLabel').textContent = currentDay === 0 ? `Tất cả (${fcDeck.length} từ)` : `Ngày ${currentDay} (${fcDeck.length} từ)`;
+            updateFlashcardUI();
+        }
+
+        function shuffleFlashcards() {
+            for (let i = fcDeck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+            }
+            fcIndex = 0;
+            isFlipped = false;
+            updateFlashcardUI();
+            showToast("Đã xáo trộn thứ tự thẻ!");
+        }
+
+        function updateFlashcardUI() {
+            if (fcDeck.length === 0) return;
+            const card = fcDeck[fcIndex];
+            const inner = document.getElementById('flashcardInner');
+            if (isFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+
+            document.getElementById('fcCounter').textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+            document.getElementById('fcPosBadge').textContent = card.pos;
+            document.getElementById('fcHanzi').textContent = card.hanzi;
+            document.getElementById('fcPinyin').textContent = card.pinyin;
+
+            document.getElementById('fcBackHanzi').textContent = card.hanzi;
+            document.getElementById('fcBackPinyin').textContent = card.pinyin;
+            document.getElementById('fcBackHV').textContent = card.hv;
+            document.getElementById('fcMeaning').textContent = card.meaning;
+
+            const hskBox = document.getElementById('fcHskBox');
+            if (card.hskNote) {
+                hskBox.textContent = "Lưu ý HSK / Đài Loan: " + card.hskNote;
+                hskBox.classList.remove('hidden');
+            } else {
+                hskBox.classList.add('hidden');
+            }
+
+            document.getElementById('fcExZh').textContent = card.exZh;
+            document.getElementById('fcExVi').textContent = card.exVi;
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            updateFlashcardUI();
+        }
+
+        function nextCard() {
+            isFlipped = false;
+            fcIndex = (fcIndex + 1) % fcDeck.length;
+            updateFlashcardUI();
+            speakTW(fcDeck[fcIndex].hanzi);
+        }
+
+        function prevCard() {
+            isFlipped = false;
+            fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+            updateFlashcardUI();
+            speakTW(fcDeck[fcIndex].hanzi);
+        }
+
+        function speakCurrentFC() {
+            if (fcDeck[fcIndex]) speakTW(fcDeck[fcIndex].hanzi);
+        }
+
+        function speakCurrentFCExample() {
+            if (fcDeck[fcIndex]) speakTW(fcDeck[fcIndex].exZh);
+        }
+
+        // =========================================================================
+        // 8. QUIZ / TEST SYSTEM (20 RANDOM QUESTIONS PER SESSION)
+        // =========================================================================
+        function startQuiz() {
+            const pool = getWordsForCurrentDay();
+            const shuffled = [...pool].sort(() => 0.5 - Math.random());
+            const selected = shuffled.slice(0, Math.min(20, pool.length));
+
+            quizQuestions = selected.map(target => {
+                // Pick 3 distractors from the entire VOCAB_LIST
+                const distractors = [];
+                while (distractors.length < 3) {
+                    const rand = VOCAB_LIST[Math.floor(Math.random() * VOCAB_LIST.length)];
+                    if (rand.id !== target.id && !distractors.some(d => d.id === rand.id)) {
+                        distractors.push(rand);
+                    }
+                }
+                const options = [target, ...distractors].sort(() => 0.5 - Math.random());
+                return { target, options };
+            });
+
+            quizIndex = 0;
+            quizScore = 0;
+            quizAnswered = false;
+
+            document.getElementById('quizSubtitle').textContent = currentDay === 0 ? "Kiểm tra tổng hợp toàn bộ từ vựng" : `Kiểm tra bộ từ vựng Ngày ${currentDay}`;
+            document.getElementById('quizBody').classList.remove('hidden');
+            document.getElementById('quizResult').classList.add('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const q = quizQuestions[quizIndex];
+            document.getElementById('quizScore').textContent = quizScore;
+            document.getElementById('quizProgress').textContent = `${quizIndex + 1}/${quizQuestions.length}`;
+            document.getElementById('quizQuestion').textContent = q.target.hanzi;
+            document.getElementById('quizHint').textContent = `${q.target.pinyin} • [${q.target.pos}]`;
+
+            const fb = document.getElementById('quizFeedback');
+            fb.classList.add('hidden');
+            document.getElementById('nextQuizBtn').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button onclick="checkQuizAnswer(${opt.id}, this)" class="quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 transition font-medium text-slate-700 text-sm flex items-center justify-between">
+                    <span><strong class="text-indigo-600 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt.meaning}</span>
+                </button>
+            `).join('');
+        }
+
+        function checkQuizAnswer(selectedId, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizQuestions[quizIndex];
+            const isCorrect = selectedId === q.target.id;
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach((btn, idx) => {
+                const optId = q.options[idx].id;
+                btn.disabled = true;
+                if (optId === q.target.id) {
+                    btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-sm flex items-center justify-between";
+                    btn.innerHTML += `<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>`;
+                } else if (optId === selectedId && !isCorrect) {
+                    btn.className = "quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-medium text-sm flex items-center justify-between";
+                    btn.innerHTML += `<i class="fa-solid fa-circle-xmark text-rose-600 text-lg"></i>`;
+                }
+            });
+
+            const fb = document.getElementById('quizFeedback');
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                quizScore++;
+                document.getElementById('quizScore').textContent = quizScore;
+                fb.className = "p-3.5 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+                fb.innerHTML = `<strong>Chính xác!</strong> Hán Việt: ${q.target.hv}. Ví dụ: <span class="zh-font">${q.target.exZh}</span> (${q.target.exVi})`;
+            } else {
+                fb.className = "p-3.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200";
+                fb.innerHTML = `<strong>Chưa đúng!</strong> Đáp án đúng là: <b>${q.target.meaning}</b> (${q.target.hv}).`;
+            }
+
+            speakTW(q.target.hanzi);
+            document.getElementById('nextQuizBtn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            quizIndex++;
+            if (quizIndex >= quizQuestions.length) {
+                document.getElementById('quizBody').classList.add('hidden');
+                document.getElementById('quizResult').classList.remove('hidden');
+                document.getElementById('finalScoreText').textContent = `${quizScore}/${quizQuestions.length}`;
+            } else {
+                renderQuizQuestion();
+            }
+        }
+
+        function speakQuizWord() {
+            if (quizQuestions[quizIndex]) {
+                speakTW(quizQuestions[quizIndex].target.hanzi);
+            }
+        }
+
+        // Start app
+        window.onload = initApp;
+    </script>
+</body>
+</html>
